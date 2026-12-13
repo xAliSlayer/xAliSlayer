@@ -175,20 +175,38 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
     }
   }
 }'''
-gql = graphql(GRAPHQL, {
-    'login': LOGIN,
-    'from': f'{stats_start.isoformat()}T00:00:00Z',
-    'to': f'{(stats_end + timedelta(days=1)).isoformat()}T00:00:00Z',
-})['user']
-external_contributed = gql['repositoriesContributedTo']['totalCount']
+# Fetch the calendar in two overlapping chunks. A single query cannot be
+# padded: GitHub caps the span at 1 year, and the calendar snaps to whole
+# Sunday weeks, which can drop the exact boundary day (seen in the first
+# Actions run: missing 2025-12-13). Chunk 1 starts a week early, chunk 2
+# covers the tail with its own padding, and day_at() picks exact dates.
+def fetch_calendar(frm, to):
+    gql = graphql(GRAPHQL, {
+        'login': LOGIN,
+        'from': f'{frm.isoformat()}T00:00:00Z',
+        'to': f'{to.isoformat()}T00:00:00Z',
+    })['user']
+    result = {}
+    for week in gql['contributionsCollection']['contributionCalendar']['weeks']:
+        for day in week['contributionDays']:
+            if day['date'] in result:
+                raise RuntimeError(f"Duplicate calendar day {day['date']}")
+            result[day['date']] = day
+    return gql['repositoriesContributedTo']['totalCount'], result
+
+
+external_contributed, chunk1 = fetch_calendar(
+    stats_start - timedelta(days=7), stats_start + timedelta(days=357))
+_, chunk2 = fetch_calendar(
+    stats_end - timedelta(days=30), stats_end + timedelta(days=7))
 contributed = owned_active + external_contributed
 
 days_by_date = {}
-for week in gql['contributionsCollection']['contributionCalendar']['weeks']:
-    for day in week['contributionDays']:
-        if day['date'] in days_by_date:
-            raise RuntimeError(f"Duplicate calendar day {day['date']}")
-        days_by_date[day['date']] = day
+for chunk in (chunk1, chunk2):
+    for key, day in chunk.items():
+        if key in days_by_date and days_by_date[key] != day:
+            raise RuntimeError(f'Conflicting calendar data for {key}')
+        days_by_date[key] = day
 
 
 def day_at(d):
