@@ -1,0 +1,65 @@
+name: Update GitHub profile
+
+# Regenerates the profile stats cards, Top Languages and the weekly
+# calendar/snake from live GitHub data, then commits any changes.
+# Requires the PROFILE_TOKEN repository secret (a read-only token for the
+# profile owner covering all of their repositories, including private ones).
+# Without it the job skips with a warning and changes nothing, because the
+# default GITHUB_TOKEN cannot see private repositories and would publish
+# misleading public-only numbers.
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - id: token
+        env:
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_TOKEN" ]; then
+            echo "::warning::PROFILE_TOKEN secret is not set - skipping profile update. Add a read-only token secret to enable daily updates."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Checkout/push use the workflow-scoped GITHUB_TOKEN (contents: write
+      # on this repo only); PROFILE_TOKEN is read-only and only reads data.
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.present == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.token.outputs.present == 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Update profile assets
+        if: steps.token.outputs.present == 'true'
+        env:
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: python3 .github/scripts/update_profile.py
+
+      - name: Commit and push if changed
+        if: steps.token.outputs.present == 'true'
+        run: |
+          if git diff --quiet; then
+            echo "No profile changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/activity-dark.svg assets/activity-light.svg assets/languages-dark.svg assets/languages-light.svg assets/snake-dark.svg assets/snake-light.svg
+          git commit -m "Update profile stats $(date -u +%F)"
+          git push
