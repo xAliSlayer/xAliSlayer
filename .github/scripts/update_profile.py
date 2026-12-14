@@ -71,7 +71,7 @@ def abbr(d):
     return MONTHS_ABBR[d.month]
 
 
-def api(url, data=None, method='GET'):
+def api(url, data=None, method='GET', *, label='GitHub data'):
     headers = {'Authorization': f'Bearer {TOKEN}',
                'Accept': 'application/vnd.github+json',
                'X-GitHub-Api-Version': '2022-11-28',
@@ -87,14 +87,14 @@ def api(url, data=None, method='GET'):
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return json.load(resp)
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode('utf-8', 'replace')[:300]
-            last_error = RuntimeError(f'GitHub API {exc.code} for {url}: {detail}')
+            # The public Actions log must not include private repo URLs or response bodies.
+            last_error = RuntimeError(f'GitHub API {exc.code} while reading {label}.')
             if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
-                raise last_error
-        except (urllib.error.URLError, TimeoutError) as exc:
-            last_error = RuntimeError(f'GitHub API request failed for {url}: {exc}')
+                raise last_error from None
+        except (urllib.error.URLError, TimeoutError):
+            last_error = RuntimeError(f'GitHub request failed while reading {label}.')
             if attempt == 2:
-                raise last_error
+                raise last_error from None
         time.sleep(2 ** attempt * 2)
     raise last_error
 
@@ -112,7 +112,48 @@ def paged(url):
 
 def search_total(kind, query):
     url = f'https://api.github.com/search/{kind}?q=' + urllib.parse.quote(query)
-    return api(url)['total_count']
+    result = api(url + '&per_page=1', label=f'{kind} search')
+    # GitHub can return a partial count with HTTP 200 when a search times out.
+    count = result.get('total_count')
+    if result.get('incomplete_results') is not False or type(count) is not int or count < 0:
+        raise RuntimeError(f'Incomplete or invalid {kind} search. Keeping published stats.')
+    return count
+
+
+def checked_repositories():
+    expected = os.environ.get('GITHUB_REPOSITORY_OWNER') or os.environ.get('PROFILE_LOGIN', 'xAliSlayer')
+    user = api('https://api.github.com/user', label='profile owner')
+    if user['login'].casefold() != expected.casefold():
+        raise RuntimeError('PROFILE_TOKEN does not belong to the profile owner.')
+
+    owned = paged('https://api.github.com/user/repos?affiliation=owner')
+    if any(r['owner']['id'] != user['id'] for r in owned) or len({r['id'] for r in owned}) != len(owned):
+        raise RuntimeError('Unexpected owner or duplicate repository in the GitHub listing.')
+    repos = [r for r in owned if not r['fork']]
+    private = [r for r in repos if r['private']]
+    if not private:
+        raise RuntimeError('No private repositories visible. Check PROFILE_TOKEN repository access.')
+
+    # Fine-grained tokens may omit the account-wide count. The last published
+    # card gives us a rolling minimum even then. Review real deletions manually.
+    card = ET.parse(ASSETS / 'languages-dark.svg')
+    counts = [int(match[1]) for node in card.findall('.//{*}text')
+              if (match := re.fullmatch(r'(\d+) owned repos', node.text or ''))]
+    if len(counts) != 1 or counts[0] < 1:
+        raise RuntimeError('Cannot verify the previously published repository count.')
+    expected_private = user.get('owned_private_repos')
+    if len(repos) < counts[0] or (expected_private is not None and
+                                 sum(r['private'] for r in owned) < expected_private):
+        raise RuntimeError('Repository coverage dropped. Check PROFILE_TOKEN or confirm a deletion.')
+
+    # Metadata alone can list repos. The token's other read permissions apply
+    # across its selection, so verify each on a private repository before search.
+    sample = next((r for r in private if r['has_issues']), private[0])
+    for endpoint, permission in [('branches', 'Contents'), ('issues', 'Issues'), ('pulls', 'Pull requests')]:
+        result = api(f"{sample['url']}/{endpoint}?per_page=1", label=f'private {permission}')
+        if not isinstance(result, list):
+            raise RuntimeError(f'Cannot verify private {permission} access.')
+    return user['login'], repos
 
 
 def graphql(query, variables):
@@ -135,20 +176,12 @@ cal_start = cal_end - timedelta(days=181)
 assert cal_start.weekday() == 0 and cal_end.weekday() == 6
 
 # ---------------------------------------------------------------- fetch
-try:
-    LOGIN = api('https://api.github.com/user')['login']
-except Exception:
-    LOGIN = os.environ.get('PROFILE_LOGIN', 'xAliSlayer')
-
-repos = [r for r in paged('https://api.github.com/user/repos?affiliation=owner')
-         if not r['fork'] and r['owner']['login'].lower() == LOGIN.lower()]
-if not repos:
-    raise RuntimeError('No owned repositories visible with this token.')
+LOGIN, repos = checked_repositories()
 stars = sum(r['stargazers_count'] for r in repos)
 
 lang_bytes = defaultdict(int)
 for repo in repos:
-    for name, size in api(repo['languages_url']).items():
+    for name, size in api(repo['languages_url'], label='repository languages').items():
         lang_bytes[name] += size
 lang_total = sum(lang_bytes.values())
 if lang_total <= 0:
@@ -161,7 +194,10 @@ prs = search_total('issues', f'author:{LOGIN} type:pr created:{rng}')
 issues = search_total('issues', f'author:{LOGIN} type:issue created:{rng}')
 owned_active = 0
 for repo in repos:
-    if search_total('commits', f"author:{LOGIN} repo:{repo['full_name']} author-date:{rng}") > 0:
+    count = search_total('commits', f"author:{LOGIN} repo:{repo['full_name']} author-date:{rng}")
+    if count > commits:
+        raise RuntimeError('A single repository exceeds the global commit count. Keeping published stats.')
+    if count > 0:
         owned_active += 1
 
 GRAPHQL = '''
