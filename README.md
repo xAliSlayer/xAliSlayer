@@ -27,15 +27,15 @@
 <h2 align="center">Stats</h2>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Total stars earned 3, Authored commits (1y) 28, Total PRs 0, Total issues 0, Repos contributed to (1y) 2. 146 active days in the year."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="Top Languages by code size. JavaScript 79.22%, HTML 10.47%, CSS 8.56%, Python 1.75%."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Total stars earned 3, Authored commits (1y) 3,646, Total PRs 8, Total issues 1, Repos contributed to (1y) 13. 147 active days in the year."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="Top Languages by code size. Python 88.46%, JavaScript 10.40%, HTML 0.67%, CSS 0.46%, Shell &lt;0.01%."></picture>
 </p>
 
 <p align="center">
-  <strong>3,588 contributions</strong> · Longest streak of <strong>53 days</strong><br>
-  <sub>Dec 13, 2025 to Dec 12, 2026</sub>
+  <strong>3,605 contributions</strong> · Longest streak of <strong>53 days</strong><br>
+  <sub>Dec 14, 2025 to Dec 13, 2026</sub>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg"><img src="assets/snake-light.svg" width="100%" alt="Weekly contributions peaked at 593 on Nov 9 to 15. A glowing snake follows 26 weeks of activity from June 8 to December 6, 2026."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg"><img src="assets/snake-light.svg" width="100%" alt="Weekly contributions peaked at 593 on Nov 9 to 15. A glowing snake follows 26 weeks of activity from June 15 to December 13, 2026."></picture>
 </p>
