@@ -22,6 +22,7 @@ Methodology (matches the hand-built 2026-12-13 snapshot exactly):
 
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -29,7 +30,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -47,7 +48,10 @@ MONTHS_ABBR = [None, 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
 LEVEL_INDEX = {'NONE': 0, 'FIRST_QUARTILE': 1, 'SECOND_QUARTILE': 2,
                'THIRD_QUARTILE': 3, 'FOURTH_QUARTILE': 4}
 SNAKE_DURATION = 26.39
-STEP = SNAKE_DURATION / 182
+RUN_LENGTHS = (56, 57, 57)
+# Two steps off each edge per pass keep the cadence and the glow outside the frame at wrap.
+SNAKE_STEPS = sum(length + 4 for length in RUN_LENGTHS)
+STEP = SNAKE_DURATION / SNAKE_STEPS
 
 
 def esc(text):
@@ -416,6 +420,108 @@ SNAKE_THEMES = {
 }
 SEGMENT_FILLS = ['#e86223', '#e86223', '#ff832d', '#ff832d', '#ffad3b',
                  '#ffad3b', '#ffcb61', '#ffcb61', '#ffed9a', '#ffed9a', '#fff8cd']
+SNAKE_PHASE = 9  # Start with the entire tail already in view.
+
+
+def snake_pass(rng, length, levels, seen, starts):
+    # Short detours are allowed, but reserve enough steps to reach the right edge.
+    directions = (('R', 1, 0, 2.35), ('L', -1, 0, 1.4), ('U', 0, -1, 1.3), ('D', 0, 1, 1.3))
+    candidates = []
+    for _ in range(7000):
+        path = [(0, rng.randint(1, 5))]
+        moves = 'R'
+        furthest = 0
+        while len(path) < length:
+            col, row = path[-1]
+            remaining = length - len(path) - 1
+            options, weights = [], []
+            for direction, dx, dy, weight in directions:
+                cell = x, y = col + dx, row + dy
+                if not (max(0, furthest - 3) <= x < 26 and 0 <= y < 7) or cell in path:
+                    continue
+                if remaining < 25 - x or (x == 25 and remaining) or moves.endswith(direction * 4):
+                    continue
+                weight *= 1.12 if moves[-1] == direction else 1
+                weight *= 1 + 0.095 * levels.get(cell, 0)
+                options.append((cell, direction))
+                weights.append(weight / (1 + 0.48 * seen[cell]))
+            if not options:
+                break
+            cell, direction = rng.choices(options, weights)[0]
+            path.append(cell)
+            moves += direction
+            furthest = max(furthest, cell[0])
+
+        if len(path) != length or path[0] in starts or len({y for x, y in path}) < 6:
+            continue
+        if not (4 <= moves.count('L') <= 8 and 'L' in moves[:17] and 'L' in moves[30:]):
+            continue
+        if min(moves.count('U'), moves.count('D')) < 6:
+            continue
+
+        # Prefer fresh pickups and distribute turns along the whole crossing.
+        score = sum((1 + 0.14 * levels[c]) / (1 + seen[c]) for c in path if c in levels)
+        score -= sum(abs(x - 25 * i / (length - 1)) for i, (x, y) in enumerate(path)) * 0.085
+        turns = sum(a != b for a, b in zip(moves, moves[1:]))
+        score -= abs(turns - 27) * 0.4
+        score += sum(len({y for x, y in path if a <= x <= a + 7}) for a in (0, 9, 18)) * 0.7
+        score += sum(len(set(moves[i:i + 14])) for i in range(0, length - 13, 7)) * 0.8
+        candidates.append((score, moves, path))
+        if len(candidates) == 30:
+            break
+    if not candidates:
+        raise RuntimeError('Could not generate a valid snake crossing.')
+    return max(candidates)[2]
+
+
+def snake_motion(levels, day):
+    # GitHub renders the SVG as an image. Precompute the paths once for both
+    # themes and use a date seed so rerunning the updater produces the same file.
+    rng = random.Random(day.isoformat())
+    starts, seen = set(), Counter()
+    visits = defaultdict(list)
+    travel = ['@keyframes travel{']
+    tick = 0
+    for length in RUN_LENGTHS:
+        route = snake_pass(rng, length, levels, seen, starts)
+        starts.add(route[0])
+        seen.update(route)
+        # The discontinuity is entirely outside the viewBox. A stepped interval
+        # prevents interpolation across the chart, including for the tail.
+        entry = tick + (0.00001 if tick else 0)
+        travel.append(f'{entry * 100 / SNAKE_STEPS:.7f}%{{transform:translate(-40px,{134 + 30 * route[0][1]}px)}}')
+        for i, cell in enumerate(route):
+            x, y = cell
+            arrival = tick + 2.5 + i
+            travel.append(f'{arrival * 100 / SNAKE_STEPS:.7f}%{{transform:translate({35 + 30 * x}px,{134 + 30 * y}px)}}')
+            if cell in levels:
+                visits[cell].append(arrival)
+        tick += length + 4
+        travel.append(f'{tick * 100 / SNAKE_STEPS:.7f}%{{transform:translate(860px,{134 + 30 * route[-1][1]}px);animation-timing-function:step-end}}')
+    travel.append('}')
+
+    # Cells can share a fade pattern, but each has its own first arrival time.
+    patterns, styles = {}, {}
+    for cell in levels:
+        times = visits.get(cell)
+        if not times:
+            continue
+        pattern = tuple(t - times[0] for t in times)
+        if pattern not in patterns:
+            name = patterns[pattern] = f'eat{len(patterns)}'
+            fades = []
+            for offset in pattern:
+                pct = offset * 100 / SNAKE_STEPS
+                fades.append(f'{pct:.5f}%{{opacity:1}}{pct + .18:.5f}%,{pct + 5.8:.5f}%{{opacity:.12}}{pct + 9:.5f}%{{opacity:1}}')
+            travel.append(f'@keyframes {name}{{' + ''.join(fades) + '100%{opacity:1}}')
+        delay = (times[0] - SNAKE_STEPS - SNAKE_PHASE) * STEP
+        styles[cell] = f' style="animation:{patterns[pattern]} {SNAKE_DURATION}s linear {delay:.5f}s infinite"'
+    return travel, styles
+
+
+day_levels = {divmod(i, 7): LEVEL_INDEX[day['contributionLevel']]
+              for i, day in enumerate(cal_days) if day['contributionLevel'] != 'NONE'}
+snake_css, day_styles = snake_motion(day_levels, stats_end)
 
 
 def snake_svg(theme):
@@ -436,13 +542,6 @@ def snake_svg(theme):
     path_points = 'M' + path_points[1:]
     peak_x, peak_y = points[peak_idx]
 
-    traversal = []
-    for col in range(26):
-        rows = range(7) if col % 2 == 0 else range(6, -1, -1)
-        for row in rows:
-            traversal.append((col, row))
-    travel_index = {cell: i for i, cell in enumerate(traversal)}
-
     title = (f'Weekly contributions and a calendar, {month_day(cal_start)} '
              f'to {month_day_year(cal_end)}. Each column starts on Monday.')
     lines = [
@@ -453,17 +552,8 @@ def snake_svg(theme):
         '<radialGradient id="glow"><stop stop-color="#ff9d18" stop-opacity=".93"/><stop offset="1" stop-color="#ff6114" stop-opacity="0"/></radialGradient>',
         '</defs>',
         '<style>',
-        '.segment{animation:travel 26.39s linear infinite}',
-        '@keyframes travel{0.000000%{transform:translate(35px,134px)}',
-    ]
-    for i in range(1, 183):
-        col, row = traversal[i % 182]
-        x, y = 35 + 30 * col, 134 + 30 * row
-        lines.append(f'{i * 100 / 182:.6f}%{{transform:translate({x}px,{y}px)}}')
-    lines += [
-        '}',
-        '.day{animation:fade 26.39s linear infinite}',
-        '@keyframes fade{0%,100%{opacity:1}.18%,5.8%{opacity:.12}9%{opacity:1}}',
+        f'.segment{{animation:travel {SNAKE_DURATION}s linear infinite}}',
+        *snake_css,
         '.flare{animation:beat 1.8s ease-in-out infinite alternate}',
         '@keyframes beat{from{opacity:.65;transform:scale(.82)}to{opacity:1;transform:scale(1.14)}}',
         '@media(prefers-reduced-motion:reduce){*{animation:none!important}}',
@@ -490,25 +580,19 @@ def snake_svg(theme):
             lines.append(
                 f'<rect x="{23 + 30 * col}" y="{122 + 30 * row}" width="24" height="24" '
                 f'rx="5" fill="{t["palette"][0]}"/>')
-    active_cells = []
-    for offset, day in enumerate(cal_days):
-        level = LEVEL_INDEX[day['contributionLevel']]
-        if level == 0:
-            continue
-        col, row = offset // 7, offset % 7
-        active_cells.append((travel_index[(col, row)], col, row, level))
-    for idx, col, row, level in sorted(active_cells):
+    for (col, row), level in day_levels.items():
+        style = day_styles.get((col, row), '')
         lines.append(
             f'<rect class="day" x="{23 + 30 * col}" y="{122 + 30 * row}" width="24" height="24" '
-            f'rx="5" fill="{t["palette"][level]}" style="animation-delay:{idx * STEP:.3f}s"/>')
+            f'rx="5" fill="{t["palette"][level]}"{style}/>')
     for i, fill in enumerate(SEGMENT_FILLS):
-        delay = -(SNAKE_DURATION - 0.0725 * (11 - i))
+        delay = -SNAKE_DURATION - SNAKE_PHASE * STEP + (len(SEGMENT_FILLS) - i) * STEP / 2
         radius = 4.86 + 0.74 * i
         lines.append(
             f'<g class="segment" style="animation-delay:{delay:.5f}s">'
             f'<circle r="{radius:.2f}" fill="{fill}"/></g>')
     lines.append(
-        '<g class="segment" style="animation-delay:-26.39000s">'
+        f'<g class="segment" style="animation-delay:{-SNAKE_DURATION - SNAKE_PHASE * STEP:.5f}s">'
         '<circle class="flare" r="34" fill="url(#glow)"/>'
         '<circle r="13.00" fill="#fff8cd"/>'
         '<path d="M-12 0Q-1-1 0-12Q1-1 12 0Q1 1 0 12Q-1 1-12 0" fill="#f57a18"/>'
