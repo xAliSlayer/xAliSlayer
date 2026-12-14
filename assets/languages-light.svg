@@ -4,19 +4,19 @@
 <text x="20" y="37" text-anchor="start" font-size="21" fill="#112940" font-weight="700" letter-spacing="-0.45" >Top Languages</text>
 <text x="382" y="36" text-anchor="end" font-size="15.2" fill="#48617b" font-weight="500" letter-spacing="0" >12 owned repos</text>
 <path d="M20 53H382" stroke="#ccddec"/><clipPath id="bar"><rect x="20" y="73" width="362" height="14" rx="7"/></clipPath>
-<rect x="20.000000" y="73" width="320.243045" height="14" fill="#4a9ee6" clip-path="url(#bar)"/>
+<rect x="20.000000" y="73" width="320.243289" height="14" fill="#4a9ee6" clip-path="url(#bar)"/>
 <circle cx="26" cy="116.5" r="5.6" fill="#4a9ee6"/>
 <text x="39" y="122" text-anchor="start" font-size="16.4" fill="#2f465b" font-weight="500" letter-spacing="-0.22" >Python</text>
 <text x="189" y="122" text-anchor="end" font-size="16.4" fill="#112940" font-weight="650" letter-spacing="-0.25" >88.46%</text>
-<rect x="340.243045" y="73" width="37.644760" height="14" fill="#f1d65b" clip-path="url(#bar)"/>
+<rect x="340.243289" y="73" width="37.644541" height="14" fill="#f1d65b" clip-path="url(#bar)"/>
 <circle cx="26" cy="152.5" r="5.6" fill="#f1d65b"/>
 <text x="39" y="158" text-anchor="start" font-size="16.4" fill="#2f465b" font-weight="500" letter-spacing="-0.22" >JavaScript</text>
 <text x="189" y="158" text-anchor="end" font-size="16.4" fill="#112940" font-weight="650" letter-spacing="-0.25" >10.40%</text>
-<rect x="377.887806" y="73" width="2.433400" height="14" fill="#ed7351" clip-path="url(#bar)"/>
+<rect x="377.887830" y="73" width="2.433386" height="14" fill="#ed7351" clip-path="url(#bar)"/>
 <circle cx="26" cy="188.5" r="5.6" fill="#ed7351"/>
 <text x="39" y="194" text-anchor="start" font-size="16.4" fill="#2f465b" font-weight="500" letter-spacing="-0.22" >HTML</text>
 <text x="189" y="194" text-anchor="end" font-size="16.4" fill="#112940" font-weight="650" letter-spacing="-0.25" >0.67%</text>
-<rect x="380.321206" y="73" width="1.664576" height="14" fill="#ac8df3" clip-path="url(#bar)"/>
+<rect x="380.321216" y="73" width="1.664567" height="14" fill="#ac8df3" clip-path="url(#bar)"/>
 <circle cx="219" cy="116.5" r="5.6" fill="#ac8df3"/>
 <text x="232" y="122" text-anchor="start" font-size="16.4" fill="#2f465b" font-weight="500" letter-spacing="-0.22" >CSS</text>
 <text x="382" y="122" text-anchor="end" font-size="16.4" fill="#112940" font-weight="650" letter-spacing="-0.25" >0.46%</text>
