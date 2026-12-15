@@ -116,8 +116,13 @@ def paged(url):
 
 def search_total(kind, query):
     url = f'https://api.github.com/search/{kind}?q=' + urllib.parse.quote(query)
-    result = api(url + '&per_page=1', label=f'{kind} search')
     # GitHub can return a partial count with HTTP 200 when a search times out.
+    for delay in (0, 2, 4):
+        if delay:
+            time.sleep(delay)
+        result = api(url + '&per_page=1', label=f'{kind} search')
+        if result.get('incomplete_results') is not True:
+            break
     count = result.get('total_count')
     if result.get('incomplete_results') is not False or type(count) is not int or count < 0:
         raise RuntimeError(f'Incomplete or invalid {kind} search. Keeping published stats.')
