@@ -27,13 +27,13 @@
 <h2 align="center">Stats</h2>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Total stars earned 3, Authored commits (1y) 3,665, Total PRs 8, Total issues 1, Repos contributed to (1y) 13. 148 active days in the year."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="Top Languages by code size. Python 88.06%, JavaScript 10.30%, HTML 0.65%, CSS 0.57%, TypeScript 0.40%, Rust 0.03%."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Total stars earned 3, Authored commits (1y) 3,845, Total PRs 8, Total issues 1, Repos contributed to (1y) 14. 149 active days in the year."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="Top Languages by code size. Python 88.17%, JavaScript 10.20%, HTML 0.64%, CSS 0.56%, TypeScript 0.39%, Rust 0.03%."></picture>
 </p>
 
 <p align="center">
-  <strong>3,625 contributions</strong> · Longest streak of <strong>53 days</strong><br>
-  <sub>Dec 15, 2025 to Dec 14, 2026</sub>
+  <strong>3,815 contributions</strong> · Longest streak of <strong>53 days</strong><br>
+  <sub>Dec 16, 2025 to Dec 15, 2026</sub>
 </p>
 
 <p align="center">
