@@ -32,14 +32,14 @@
 <h2 align="center">GitHub activity</h2>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Total stars earned 3, authored commits (1y) 3,845, pull requests opened (1y) 8, issues opened (1y) 1, repositories contributed to 14. 150 active days in the year."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="Top Languages by code size. Python 88.17%, JavaScript 10.20%, HTML 0.64%, CSS 0.56%, TypeScript 0.39%, Rust 0.03%."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Total stars earned 3, authored commits (1y) 3,910, pull requests opened (1y) 8, issues opened (1y) 1, repositories contributed to 14. 151 active days in the year."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="Top Languages by code size. Python 88.20%, JavaScript 10.13%, HTML 0.64%, CSS 0.56%, TypeScript 0.44%, Rust 0.03%."></picture>
 </p>
 
 <p align="center">
-  <strong>3,885 contributions</strong> · Longest&nbsp;streak&nbsp;of&nbsp;<strong>53&nbsp;days</strong>
+  <strong>3,894 contributions</strong> · Longest&nbsp;streak&nbsp;of&nbsp;<strong>53&nbsp;days</strong>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg"><img src="assets/snake-light.svg" width="100%" alt="GitHub contribution calendar with a golden snake, December 14, 2025 to December 16, 2026."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg"><img src="assets/snake-light.svg" width="100%" alt="GitHub contribution calendar with a golden snake, December 14, 2025 to December 17, 2026."></picture>
 </p>
