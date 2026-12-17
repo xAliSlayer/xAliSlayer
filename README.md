@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://alislayer.eu.cc/"><img src="assets/banner.svg" width="100%" alt="AliSlayer at sunset. Visit my portfolio."></a>
+  <a href="https://alislayer.eu.cc/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-night.svg"><img src="assets/banner-day.svg" width="100%" alt="AliSlayer by the sea. Visit my portfolio."></picture></a>
 </p>
 
 <p align="center">
-  <strong>Hey, I’m Ali.</strong> I build bots, backends and the web around them.<br>
-  <sub>Software Engineer · Product Manager · Trusted Middleman</sub>
+  <strong>Hi, I’m Ali.</strong> I build Telegram bots, desktop apps and tools for the Persian web.<br>
+  Software&nbsp;Engineer · Product&nbsp;Manager · Trusted&nbsp;Middleman
 </p>
 
 <p align="center">
@@ -12,10 +12,15 @@
 </p>
 
 <p align="center">
-  <a href="https://alislayer.eu.cc/">alislayer.eu.cc</a> &nbsp;·&nbsp; <a href="https://t.me/AliSlayer">Telegram</a>
+  <a href="https://alislayer.eu.cc/"><img src="assets/portfolio.svg" alt="Visit my portfolio"></a>
+  <a href="https://t.me/AliSlayer"><img src="assets/telegram.svg" alt="Message me on Telegram"></a>
 </p>
 
-<h2 align="center">Projects</h2>
+<h2 align="center">Selected projects</h2>
+
+<p align="center">
+  <a href="https://github.com/xAliSlayer/Cashify"><img src="assets/cashify.svg" width="100%" alt="Cashify for Windows. Track spending and preview purchases in Persian or English. Your data stays on your PC. View the source on GitHub."></a>
+</p>
 
 <p align="center">
   <a href="https://t.me/TheMineyBot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/miney-dark.svg"><img src="assets/miney-light.svg" alt="MineyBot on Telegram. Mine ore and earn coins. Built with Python and MariaDB."></picture></a>
@@ -24,18 +29,17 @@
   <a href="https://github.com/xAliSlayer/SmartAutoWebRTL"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rtl-dark.svg"><img src="assets/rtl-light.svg" alt="SmartAutoWebRTL on GitHub. A JavaScript and HTML browser extension for Persian and Arabic text."></picture></a>
 </p>
 
-<h2 align="center">Stats</h2>
+<h2 align="center">GitHub activity</h2>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Total stars earned 3, Authored commits (1y) 3,845, Total PRs 8, Total issues 1, Repos contributed to (1y) 14. 149 active days in the year."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Total stars earned 3, authored commits (1y) 3,845, pull requests opened (1y) 8, issues opened (1y) 1, repositories contributed to 14. 150 active days in the year."></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="Top Languages by code size. Python 88.17%, JavaScript 10.20%, HTML 0.64%, CSS 0.56%, TypeScript 0.39%, Rust 0.03%."></picture>
 </p>
 
 <p align="center">
-  <strong>3,815 contributions</strong> · Longest streak of <strong>53 days</strong><br>
-  <sub>Dec 16, 2025 to Dec 15, 2026</sub>
+  <strong>3,885 contributions</strong> · Longest&nbsp;streak&nbsp;of&nbsp;<strong>53&nbsp;days</strong>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg"><img src="assets/snake-light.svg" width="100%" alt="Weekly contributions peaked at 593 on Nov 9 to 15. A glowing snake follows 26 weeks of activity from June 15 to December 13, 2026."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg"><img src="assets/snake-light.svg" width="100%" alt="GitHub contribution calendar with a golden snake, December 14, 2025 to December 16, 2026."></picture>
 </p>

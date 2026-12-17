@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="36" viewBox="0 0 110 36" role="img" aria-labelledby="title">
+  <title id="title">Message me on Telegram</title>
+  <rect x="1" y="1" width="108" height="34" rx="10" fill="#112b43" stroke="#406786"/>
+  <path fill="#87d5ff" d="M12 17.5 27.6 11q1.8-.7 1.4 1.4l-2.4 12.2q-.3 1.5-1.8.5L19 21q-.8-.6.1-1.4l6-5.4q.5-.6-.2-.3l-8.6 5.4q-.6.4-1.4.1l-2.9-.9q-1.2-.4 0-1Z"/>
+  <text x="35" y="23" fill="#f2f9ff" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600">Telegram</text>
+</svg>

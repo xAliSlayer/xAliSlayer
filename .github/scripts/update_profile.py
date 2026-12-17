@@ -7,15 +7,13 @@ their repositories (including private ones). The default GITHUB_TOKEN cannot
 see private repositories, so without this secret nothing is updated — by
 design, to avoid silently publishing public-only numbers.
 
-Methodology (matches the hand-built 2026-12-13 snapshot exactly):
+Methodology:
   * Stars / languages: sum over owned, non-fork repositories.
   * Authored commits / PRs / issues: search API over the trailing 365 days.
   * Repos contributed to: owned repos with >= 1 authored commit in the
     window, plus the external count from GraphQL repositoriesContributedTo.
-  * Total contributions / active days / streak: GraphQL contribution
-    calendar filtered to the trailing 365 days (single source of truth).
-  * Weekly calendar: last 26 Monday-Sunday weeks ending on the most recent
-    Sunday, levels taken straight from the GraphQL contributionLevel.
+  * Calendar totals, streak, daily counts and levels: public GitHub profile,
+    including the partial current week. Active days use the latest 365 days.
   * The Ember Pulse AS signature (CSS keyframes + signature group) is
     transplanted from the current snake SVGs, so motion survives every run.
 """
@@ -30,9 +28,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from collections import Counter, defaultdict
+from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+from profile_calendar import fetch_calendar
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / 'assets'
@@ -45,13 +45,6 @@ MONTHS_FULL = [None, 'January', 'February', 'March', 'April', 'May', 'June',
                'July', 'August', 'September', 'October', 'November', 'December']
 MONTHS_ABBR = [None, 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
                'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-LEVEL_INDEX = {'NONE': 0, 'FIRST_QUARTILE': 1, 'SECOND_QUARTILE': 2,
-               'THIRD_QUARTILE': 3, 'FOURTH_QUARTILE': 4}
-SNAKE_DURATION = 26.39
-RUN_LENGTHS = (56, 57, 57)
-# Two steps off each edge per pass keep the cadence and the glow outside the frame at wrap.
-SNAKE_STEPS = sum(length + 4 for length in RUN_LENGTHS)
-STEP = SNAKE_DURATION / SNAKE_STEPS
 
 
 def esc(text):
@@ -61,10 +54,6 @@ def esc(text):
 
 def num(value):
     return f'{value:,}'
-
-
-def month_day(d):
-    return f'{MONTHS_FULL[d.month]} {d.day}'
 
 
 def month_day_year(d):
@@ -180,9 +169,6 @@ if override:
 else:
     stats_end = datetime.now(timezone.utc).date() - timedelta(days=1)
 stats_start = stats_end - timedelta(days=364)
-cal_end = stats_end - timedelta(days=(stats_end.weekday() + 1) % 7)
-cal_start = cal_end - timedelta(days=181)
-assert cal_start.weekday() == 0 and cal_end.weekday() == 6
 
 # ---------------------------------------------------------------- fetch
 LOGIN, repos = checked_repositories()
@@ -209,95 +195,40 @@ for repo in repos:
     if count > 0:
         owned_active += 1
 
-GRAPHQL = '''
-query($login: String!, $from: DateTime!, $to: DateTime!) {
-  user(login: $login) {
-    repositoriesContributedTo { totalCount }
-    contributionsCollection(from: $from, to: $to) {
-      contributionCalendar {
-        weeks { contributionDays { date contributionCount contributionLevel } }
-      }
-    }
-  }
-}'''
-# Fetch the calendar in two overlapping chunks. A single query cannot be
-# padded: GitHub caps the span at 1 year, and the calendar snaps to whole
-# Sunday weeks, which can drop the exact boundary day (seen in the first
-# Actions run: missing 2025-12-13). Chunk 1 starts a week early, chunk 2
-# covers the tail with its own padding, and day_at() picks exact dates.
-def fetch_calendar(frm, to):
-    gql = graphql(GRAPHQL, {
-        'login': LOGIN,
-        'from': f'{frm.isoformat()}T00:00:00Z',
-        'to': f'{to.isoformat()}T00:00:00Z',
-    })['user']
-    result = {}
-    for week in gql['contributionsCollection']['contributionCalendar']['weeks']:
-        for day in week['contributionDays']:
-            if day['date'] in result:
-                raise RuntimeError(f"Duplicate calendar day {day['date']}")
-            result[day['date']] = day
-    return gql['repositoriesContributedTo']['totalCount'], result
+GRAPHQL = 'query($login: String!) { user(login: $login) { repositoriesContributedTo { totalCount } } }'
+external = graphql(GRAPHQL, {'login': LOGIN})['user']['repositoriesContributedTo']
+contributed = owned_active + external['totalCount']
 
-
-external_contributed, chunk1 = fetch_calendar(
-    stats_start - timedelta(days=7), stats_start + timedelta(days=357))
-_, chunk2 = fetch_calendar(
-    stats_end - timedelta(days=30), stats_end + timedelta(days=7))
-contributed = owned_active + external_contributed
-
-days_by_date = {}
-for chunk in (chunk1, chunk2):
-    for key, day in chunk.items():
-        if key in days_by_date and days_by_date[key] != day:
-            raise RuntimeError(f'Conflicting calendar data for {key}')
-        days_by_date[key] = day
-
-
-def day_at(d):
-    key = d.isoformat()
-    if key not in days_by_date:
-        raise RuntimeError(f'Missing calendar day {key}')
-    return days_by_date[key]
-
-
-stats_days = [day_at(stats_start + timedelta(days=i)) for i in range(365)]
-total_contributions = sum(d['contributionCount'] for d in stats_days)
-active_days = sum(1 for d in stats_days if d['contributionCount'] > 0)
+# The public grid includes today. Keep repository searches on completed UTC days.
+cal_days = fetch_calendar(LOGIN, datetime.now(timezone.utc).date())
+cal_start, cal_end = cal_days[0][0], cal_days[-1][0]
+total_contributions = sum(count for _, count, _ in cal_days)
+active_days = sum(count > 0 for _, count, _ in cal_days[-365:])
 streak = best_streak = 0
-for d in stats_days:
-    streak = streak + 1 if d['contributionCount'] > 0 else 0
+for _, count, _ in cal_days:
+    streak = streak + 1 if count else 0
     best_streak = max(best_streak, streak)
 
-cal_days = [day_at(cal_start + timedelta(days=i)) for i in range(182)]
-weeks = [sum(d['contributionCount'] for d in cal_days[i:i + 7]) for i in range(0, 182, 7)]
-peak = max(weeks)
-if peak <= 0:
-    raise RuntimeError('Weekly peak is zero; refusing to regenerate an empty calendar.')
-peak_idx = weeks.index(peak)
-peak_start = cal_start + timedelta(days=7 * peak_idx)
-peak_end = peak_start + timedelta(days=6)
-
 # ---------------------------------------------------------------- activity card
-ACTIVITY_THEMES = {
-    'dark': {'bg': '#101d2c', 'stroke': '#30475d', 'title': '#f7f4ed',
-             'label': '#cdd9e7', 'value': '#f7f4ed', 'icon': '#ffb35b',
-             'grad2': '#ffb35b', 'mark': '#f7f4ed', 'sub': '#a6bbd2'},
-    'light': {'bg': '#f8fbff', 'stroke': '#ccddec', 'title': '#112940',
-              'label': '#2f465b', 'value': '#112940', 'icon': '#a04a06',
-              'grad2': '#a04a06', 'mark': '#112940', 'sub': '#48617b'},
+CARD_THEMES = {
+    'dark': {'bg': '#0e1825', 'stroke': '#2c3c50', 'line': '#26364a', 'title': '#f4f8ff',
+             'label': '#bed0e3', 'sub': '#a4b9cf', 'gold': '#ffbd74', 'blue': '#82caff',
+             'start': '#ff873c', 'end': '#ffe095', 'track': '#293c50', 'tint': '.09'},
+    'light': {'bg': '#fcfdff', 'stroke': '#ccdbea', 'line': '#dce6f1', 'title': '#11263c',
+              'label': '#36516b', 'sub': '#47627e', 'gold': '#a04b09', 'blue': '#1368aa',
+              'start': '#c75707', 'end': '#f7aa33', 'track': '#dfe9f3', 'tint': '.065'},
 }
 ACTIVITY_ROWS = [
     ('M10 1.8 12.53 7l5.77.83-4.17 4.06.99 5.75L10 14.93l-5.13 2.71.99-5.75-4.17-4.06L7.46 7Z',
-     67, 'Total stars earned', lambda: num(stars)),
+     'Total stars earned', lambda: num(stars)),
     ('M2 7V2.6M2 7h4.3M2.3 6.8A8 8 0 1 1 2.4 13M10 5.7v4.7l3.2 1.8',
-     98, 'Authored commits (1y)', lambda: num(commits)),
+     'Commits (1y)', lambda: num(commits)),
     ('M4 6v8m-2 2a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 14V7a3 3 0 0 0-3-3h-3m2.5-2.5L10 4l2.5 2.5',
-     129, 'Total PRs', lambda: num(prs)),
+     'Pull requests (1y)', lambda: num(prs)),
     ('M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
-     160, 'Total issues', lambda: num(issues)),
+     'Issues opened (1y)', lambda: num(issues)),
     ('M3 15.7V4a2 2 0 0 1 2-2h11.5v12.3M3 15.7A1.7 1.7 0 0 1 4.7 17.4H6M3 15.7A1.7 1.7 0 0 1 4.7 14H16.5v3.5h-2.2M7 5.3v4M9 14v4.4l1.6-1.2 1.6 1.2V14',
-     191, 'Repos contributed to (1y)', lambda: num(contributed)),
+     'Repos contributed to', lambda: num(contributed)),
 ]
 GITHUB_MARK = (
     'M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144'
@@ -312,36 +243,72 @@ GITHUB_MARK = (
 )
 
 
-def activity_svg(theme):
-    t = ACTIVITY_THEMES[theme]
-    title = (f'Total stars earned {num(stars)}, Authored commits (1y) {num(commits)}, '
-             f'Total PRs {num(prs)}, Total issues {num(issues)}, '
-             f'Repos contributed to (1y) {num(contributed)}. '
-             f'{active_days} active days in the year.')
-    lines = [
-        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="410" height="240" viewBox="-4 -6 410 240" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title">',
-        f'<title id="title">{esc(title)}</title>',
-        f'<rect x=".5" y=".5" width="401" height="227" rx="16" stroke="{t["stroke"]}" fill="{t["bg"]}"/>',
-        f'<text x="20" y="37" text-anchor="start" font-size="21" fill="{t["title"]}" font-weight="700" letter-spacing="-0.45" >GitHub Stats</text>',
-        f'<path d="M20 53H382" stroke="{t["stroke"]}"/>',
+def activity_title():
+    return (f'Total stars earned {num(stars)}, authored commits (1y) {num(commits)}, '
+            f'pull requests opened (1y) {num(prs)}, issues opened (1y) {num(issues)}, '
+            f'repositories contributed to {num(contributed)}. '
+            f'{active_days} active days in the year.')
+
+
+# Static renderers and reduced-motion clients get the final values immediately.
+def card_motion(chart_css):
+    return ('<style>\n@media (prefers-reduced-motion: no-preference) {\n'
+            '@keyframes reveal { from { opacity:0; transform:translateY(6px) } }\n'
+            '.row { animation:reveal .48s cubic-bezier(.2,.7,.3,1) backwards }\n'
+            f'{chart_css}\n}}\n</style>')
+
+
+def card_header(t, title, heading, icon, accent, motion):
+    return [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="410" height="264" viewBox="-4 -6 410 264" '
+        'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title">',
+        f'<title id="title">{title}</title>',
+        card_motion(motion),
+        '<style>text{font-variant-numeric:tabular-nums}.value{font-weight:650;text-anchor:end}'
+        '@media(max-width:360px){.row text{font-size:16.5px;letter-spacing:-.25px}'
+        '.row .value{font-size:17px}.caption{font-size:15px}}</style>',
+        '<defs><radialGradient id="wash" cx="0" cy="0" r=".88">'
+        f'<stop stop-color="{accent}" stop-opacity="{t["tint"]}"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/>'
+        '</radialGradient></defs>',
+        f'<rect x=".5" y=".5" width="401" height="251" rx="18" stroke="{t["stroke"]}" fill="{t["bg"]}"/>',
+        '<rect x="1" y="1" width="400" height="250" rx="17.5" fill="url(#wash)"/>',
+        f'<path d="{icon}" transform="translate(21 19)" fill="none" stroke="{accent}" stroke-width="2" '
+        'stroke-linejoin="round" stroke-linecap="round"/>',
+        f'<text x="54" y="38" font-size="20" fill="{t["title"]}" font-weight="650" letter-spacing="-.5">{heading}</text>',
+        f'<path d="M21 58.5H381" stroke="{t["line"]}"/>',
     ]
-    for icon, ty, label, value in ACTIVITY_ROWS:
+
+
+def activity_svg(theme):
+    t = CARD_THEMES[theme]
+    lines = card_header(
+        t, esc(activity_title()), 'Contributions', 'M1 12h5l4-10 4 20 4-10h5', t['gold'],
+        '@keyframes draw { from { stroke-dasharray:0 365; opacity:0 } 8% { opacity:1 } }\n'
+        '.ring { animation:draw 1.35s cubic-bezier(.3,0,.15,1) .1s backwards }')
+    lines.append(f'<path d="M266.5 79V230" stroke="{t["line"]}"/>')
+    for i, (icon, label, value) in enumerate(ACTIVITY_ROWS):
+        cy = 86 + 34 * i
+        lines.append(f'<g class="row" style="animation-delay:{100 + 130 * i}ms">')
         lines.append(
-            f'<path d="{icon}" transform="translate(19 {ty}) scale(.88)" fill="none" '
-            f'stroke="{t["icon"]}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>')
+            f'<path d="{icon}" transform="translate(21 {cy - 8}) scale(.8)" fill="none" '
+            f'stroke="{t["gold"]}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>')
         lines.append(
-            f'<text x="44" y="{ty + 15}" text-anchor="start" font-size="15.8" fill="{t["label"]}" '
-            f'font-weight="550" letter-spacing="-0.24" >{esc(label)}</text>')
+            f'<text x="47" y="{cy + 5.5}" font-size="15.5" fill="{t["label"]}" '
+            f'font-weight="450" letter-spacing="-.15">{esc(label)}</text>')
         lines.append(
-            f'<text x="264" y="{ty + 15}" text-anchor="end" font-size="17.5" fill="{t["value"]}" '
-            f'font-weight="700" letter-spacing="-0.2" >{value()}</text>')
+            f'<text class="value" x="245" y="{cy + 5.5}" font-size="17" fill="{t["title"]}">{value()}</text>')
+        lines.append('</g>')
     lines += [
-        f'<defs><linearGradient id="ember" x1="0" y1="1" x2=".9" y2=".1"><stop stop-color="#ee7328"/><stop offset="1" stop-color="{t["grad2"]}"/></linearGradient></defs>',
-        f'<circle cx="333" cy="117" r="42" stroke="{t["stroke"]}" stroke-width="6" fill="none"/>',
-        f'<circle cx="333" cy="117" r="42" stroke="url(#ember)" stroke-width="6" stroke-linecap="round" fill="none" transform="rotate(-90 333 117)" pathLength="365" stroke-dasharray="{active_days} 365"/>',
-        f'<path d="{GITHUB_MARK}" transform="translate(305 89) scale(2.33333)" fill="{t["mark"]}"/>',
-        f'<text x="333" y="187" text-anchor="middle" font-size="16.5" fill="{t["value"]}" font-weight="650" letter-spacing="-0.2" >{active_days} / 365</text>',
-        f'<text x="333" y="206" text-anchor="middle" font-size="15" fill="{t["sub"]}" font-weight="500" letter-spacing="0" >active days</text>',
+        f'<defs><linearGradient id="ember" x1="0" y1="1" x2="0" y2="0"><stop stop-color="{t["end"]}"/><stop offset="1" stop-color="{t["start"]}"/></linearGradient></defs>',
+        '<g transform="translate(334 127)">',
+        f'<circle r="48" stroke="{t["sub"]}" stroke-opacity=".48" stroke-width="3" pathLength="60" stroke-dasharray=".25 1.75" fill="none"/>',
+        f'<circle r="40" stroke="{t["track"]}" stroke-width="5" fill="none"/>',
+        f'<circle class="ring" r="40" stroke="url(#ember)" stroke-width="5" stroke-linecap="round" fill="none" transform="rotate(-90)" pathLength="365" stroke-dasharray="{active_days} 365"/>',
+        f'<path d="{GITHUB_MARK}" transform="translate(-21 -21) scale(1.75)" fill="{t["title"]}"/>',
+        '</g>',
+        f'<text x="334" y="204" text-anchor="middle" font-size="21" fill="{t["title"]}" font-weight="650">{active_days}'
+        f'<tspan fill="{t["sub"]}" font-size="15" font-weight="450"> / 365</tspan></text>',
+        f'<text class="caption" x="334" y="225" text-anchor="middle" font-size="14.5" fill="{t["sub"]}">active days</text>',
         '',
         '</svg>',
     ]
@@ -349,12 +316,6 @@ def activity_svg(theme):
 
 
 # ---------------------------------------------------------------- languages card
-LANG_THEMES = {
-    'dark': {'bg': '#101d2c', 'stroke': '#30475d', 'title': '#f7f4ed',
-             'sub': '#a6bbd2', 'name': '#cdd9e7', 'pct': '#f7f4ed'},
-    'light': {'bg': '#f8fbff', 'stroke': '#ccddec', 'title': '#112940',
-              'sub': '#48617b', 'name': '#2f465b', 'pct': '#112940'},
-}
 LANG_COLORS = {
     'Python': '#4a9ee6', 'JavaScript': '#f1d65b', 'HTML': '#ed7351',
     'CSS': '#ac8df3', 'Shell': '#79cf80', 'TypeScript': '#3178c6',
@@ -381,15 +342,18 @@ def languages_title_text():
 
 
 def languages_svg(theme):
-    t = LANG_THEMES[theme]
+    t = CARD_THEMES[theme]
     title = f'Top Languages by code size. {languages_title_text()}.'
-    lines = [
-        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="410" height="240" viewBox="-4 -6 410 240" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title">',
-        f'<title id="title">{title}</title>',
-        f'<rect x=".5" y=".5" width="401" height="227" rx="16" stroke="{t["stroke"]}" fill="{t["bg"]}"/>',
-        f'<text x="20" y="37" text-anchor="start" font-size="21" fill="{t["title"]}" font-weight="700" letter-spacing="-0.45" >Top Languages</text>',
-        f'<text x="382" y="36" text-anchor="end" font-size="15.2" fill="{t["sub"]}" font-weight="500" letter-spacing="0" >{len(repos)} owned repos</text>',
-        f'<path d="M20 53H382" stroke="{t["stroke"]}"/><clipPath id="bar"><rect x="20" y="73" width="362" height="14" rx="7"/></clipPath>',
+    lines = card_header(
+        t, title, 'Languages by size', 'M6 6l-5 6 5 6M18 6l5 6-5 6M15 3 9 21', t['blue'],
+        '@keyframes grow { from { width:0 } }\n'
+        '#bar rect { animation:grow 1.35s cubic-bezier(.3,0,.15,1) .1s backwards }')
+    lines += [
+        f'<rect x="255" y="17" width="126" height="28" rx="14" fill="{t["blue"]}" fill-opacity=".09"/>',
+        f'<text class="caption" x="318" y="36" text-anchor="middle" font-size="13.5" fill="{t["blue"]}" font-weight="500">{len(repos)} owned repos</text>',
+        '<clipPath id="bar"><rect x="20" y="81" width="362" height="11" rx="5.5"/></clipPath>',
+        f'<rect x="20" y="81" width="362" height="11" rx="5.5" fill="{t["track"]}"/>',
+        f'<path d="M201 116V228M21 152.5H187M215 152.5H381M21 198.5H187M215 198.5H381" stroke="{t["line"]}"/>',
     ]
     cumulative = 0
     for i, (name, size) in enumerate(langs):
@@ -400,133 +364,106 @@ def languages_svg(theme):
         color = lang_color(name)
         col = 0 if i < 3 else 1
         row = i % 3
-        cy = 116.5 + 36 * row
-        ty = 122 + 36 * row
+        cy = 129 + 46 * row
+        ty = cy + 5.5
         if col == 0:
-            cx, nx, px = 26, 39, 189
+            cx, nx, px = 26, 40, 186
         else:
-            cx, nx, px = 219, 232, 382
-        lines.append(f'<rect x="{x:.6f}" y="73" width="{width:.6f}" height="14" fill="{color}" clip-path="url(#bar)"/>')
-        lines.append(f'<circle cx="{cx}" cy="{cy}" r="5.6" fill="{color}"/>')
-        lines.append(f'<text x="{nx}" y="{ty}" text-anchor="start" font-size="16.4" fill="{t["name"]}" font-weight="500" letter-spacing="-0.22" >{esc(name)}</text>')
-        lines.append(f'<text x="{px}" y="{ty}" text-anchor="end" font-size="16.4" fill="{t["pct"]}" font-weight="650" letter-spacing="-0.25" >{esc(pct_str(size))}</text>')
+            cx, nx, px = 220, 234, 381
+        lines.append(f'<rect x="{x:.6f}" y="81" width="{width:.6f}" height="11" fill="{color}" clip-path="url(#bar)"/>')
+        lines.append(f'<g class="row" style="animation-delay:{230 + 170 * row}ms">')
+        lines.append(f'<circle cx="{cx}" cy="{cy}" r="5" fill="{color}"/>')
+        lines.append(f'<text x="{nx}" y="{ty}" font-size="15.5" fill="{t["label"]}" font-weight="450" letter-spacing="-.15">{esc(name)}</text>')
+        lines.append(f'<text class="value" x="{px}" y="{ty}" font-size="15.5" fill="{t["title"]}">{esc(pct_str(size))}</text>')
+        lines.append('</g>')
     lines += ['', '</svg>']
     return '\n'.join(lines)
 
 
-# ---------------------------------------------------------------- weekly snake
+# ---------------------------------------------------------------- profile calendar
 SNAKE_THEMES = {
-    'dark': {'tide': '#ffb35b', 'title': '#f7f4ed', 'peak': '#ffb35b',
-             'label': '#a6bbd2',
-             'palette': ['#1e3144', '#86402a', '#bf5f2e', '#ee8b39', '#ffd58c']},
-    'light': {'tide': '#a04a06', 'title': '#112940', 'peak': '#a04a06',
-              'label': '#48617b',
-              'palette': ['#e5ecf3', '#ffdbad', '#ffb267', '#e2752c', '#a43812']},
+    'dark': {'title': '#f0f6fc', 'label': '#9198a1', 'border': '#3d444d',
+             'palette': ['#151b23', '#033a16', '#196c2e', '#2ea043', '#56d364']},
+    'light': {'title': '#1f2328', 'label': '#59636e', 'border': '#d1d9e0',
+              'palette': ['#eff2f5', '#aceebb', '#4ac26b', '#2da44e', '#116329']},
 }
 SEGMENT_FILLS = ['#e86223', '#e86223', '#ff832d', '#ff832d', '#ffad3b',
                  '#ffad3b', '#ffcb61', '#ffcb61', '#ffed9a', '#ffed9a', '#fff8cd']
-SNAKE_PHASE = 9  # Start with the entire tail already in view.
+PITCH = 13
+GRID_X, GRID_Y = 45, 35
+CELL = 10
+MIDDLE_ROW = 3
+APPROACH_STEP = .105
+ACTIVE_STEP = APPROACH_STEP * 1.5
+GOLD_HOLD = 2.5
+GOLD_FADE = 1.5
 
 
-def snake_pass(rng, length, levels, seen, starts):
-    # Short detours are allowed, but reserve enough steps to reach the right edge.
-    directions = (('R', 1, 0, 2.35), ('L', -1, 0, 1.4), ('U', 0, -1, 1.3), ('D', 0, 1, 1.3))
-    candidates = []
-    for _ in range(7000):
-        path = [(0, rng.randint(1, 5))]
-        moves = 'R'
-        furthest = 0
-        while len(path) < length:
+def snake_pass(rng, first_active, days):
+    last_col, last_row = divmod(len(days) - 1, 7)
+    # Before Wednesday the center of the final column is outside the dated grid.
+    if last_row < MIDDLE_ROW:
+        last_col -= 1
+    path = [(x, MIDDLE_ROW) for x in range(min(first_active, last_col) + 1)]
+    col, row = path[-1]
+    while col < last_col:
+        if col + 1 == last_col:
+            target = MIDDLE_ROW
+        elif col == first_active and not days[col * 7 + row][2]:
+            target = rng.choice([r for r in range(7) if days[col * 7 + r][2]])
+        elif col + 2 < last_col and rng.random() < .28:
+            # Two-column hairpins let the snake turn left without retracing its body.
+            step = rng.choice([d for d in (-1, 1) if 0 <= row + 2 * d < 7])
+            path.extend([(col+1, row), (col+1, row+step), (col, row+step),
+                         (col, row+2*step), (col+1, row+2*step), (col+2, row+2*step)])
             col, row = path[-1]
-            remaining = length - len(path) - 1
-            options, weights = [], []
-            for direction, dx, dy, weight in directions:
-                cell = x, y = col + dx, row + dy
-                if not (max(0, furthest - 3) <= x < 26 and 0 <= y < 7) or cell in path:
-                    continue
-                if remaining < 25 - x or (x == 25 and remaining) or moves.endswith(direction * 4):
-                    continue
-                weight *= 1.12 if moves[-1] == direction else 1
-                weight *= 1 + 0.095 * levels.get(cell, 0)
-                options.append((cell, direction))
-                weights.append(weight / (1 + 0.48 * seen[cell]))
-            if not options:
-                break
-            cell, direction = rng.choices(options, weights)[0]
-            path.append(cell)
-            moves += direction
-            furthest = max(furthest, cell[0])
-
-        if len(path) != length or path[0] in starts or len({y for x, y in path}) < 6:
             continue
-        if not (4 <= moves.count('L') <= 8 and 'L' in moves[:17] and 'L' in moves[30:]):
-            continue
-        if min(moves.count('U'), moves.count('D')) < 6:
-            continue
-
-        # Prefer fresh pickups and distribute turns along the whole crossing.
-        score = sum((1 + 0.14 * levels[c]) / (1 + seen[c]) for c in path if c in levels)
-        score -= sum(abs(x - 25 * i / (length - 1)) for i, (x, y) in enumerate(path)) * 0.085
-        turns = sum(a != b for a, b in zip(moves, moves[1:]))
-        score -= abs(turns - 27) * 0.4
-        score += sum(len({y for x, y in path if a <= x <= a + 7}) for a in (0, 9, 18)) * 0.7
-        score += sum(len(set(moves[i:i + 14])) for i in range(0, length - 13, 7)) * 0.8
-        candidates.append((score, moves, path))
-        if len(candidates) == 30:
-            break
-    if not candidates:
-        raise RuntimeError('Could not generate a valid snake crossing.')
-    return max(candidates)[2]
+        else:
+            rows = range(max(0, row-2), min(7, row+3))
+            target = rng.choices(rows, weights=[1 + days[(col+1)*7 + r][2] for r in rows])[0]
+        while row != target:
+            row += 1 if row < target else -1
+            path.append((col, row))
+        col += 1
+        path.append((col, row))
+    return path
 
 
-def snake_motion(levels, day):
-    # GitHub renders the SVG as an image. Precompute the paths once for both
-    # themes and use a date seed so rerunning the updater produces the same file.
-    rng = random.Random(day.isoformat())
-    starts, seen = set(), Counter()
-    visits = defaultdict(list)
+def snake_motion(days):
+    rng = random.Random(days[-1][0].isoformat())
+    columns = (len(days) + 6) // 7
+    first_active = next((i // 7 for i, day in enumerate(days) if day[2]), columns)
+    timeline = []
+    hits = []
+    elapsed = 0
+    for _ in range(3):
+        route = snake_pass(rng, first_active, days)
+        previous = -2
+        timeline.append((elapsed, previous, MIDDLE_ROW))
+        for col, row in route:
+            # Change pace on departure from the first active column, including vertical turns.
+            step = APPROACH_STEP if previous < first_active else ACTIVE_STEP
+            elapsed += step * (2 if previous == -2 else 1)
+            timeline.append((elapsed, col, row))
+            if days[col * 7 + row][2]:
+                hits.append((col, row, elapsed))
+            previous = col
+        # Let the tail clear the right edge before the next pass enters on the left.
+        exit_col = columns + 4
+        elapsed += (exit_col - previous) * (ACTIVE_STEP if previous >= first_active else APPROACH_STEP)
+        timeline.append((elapsed, exit_col, MIDDLE_ROW))
+
     travel = ['@keyframes travel{']
-    tick = 0
-    for length in RUN_LENGTHS:
-        route = snake_pass(rng, length, levels, seen, starts)
-        starts.add(route[0])
-        seen.update(route)
-        # The discontinuity is entirely outside the viewBox. A stepped interval
-        # prevents interpolation across the chart, including for the tail.
-        entry = tick + (0.00001 if tick else 0)
-        travel.append(f'{entry * 100 / SNAKE_STEPS:.7f}%{{transform:translate(-40px,{134 + 30 * route[0][1]}px)}}')
-        for i, cell in enumerate(route):
-            x, y = cell
-            arrival = tick + 2.5 + i
-            travel.append(f'{arrival * 100 / SNAKE_STEPS:.7f}%{{transform:translate({35 + 30 * x}px,{134 + 30 * y}px)}}')
-            if cell in levels:
-                visits[cell].append(arrival)
-        tick += length + 4
-        travel.append(f'{tick * 100 / SNAKE_STEPS:.7f}%{{transform:translate(860px,{134 + 30 * route[-1][1]}px);animation-timing-function:step-end}}')
+    for at, col, row in timeline:
+        x, y = GRID_X + PITCH * col + CELL/2, GRID_Y + PITCH * row + CELL/2
+        pct = at * 100 / elapsed + (.00001 if at and col < 0 else 0)
+        timing = ';animation-timing-function:step-end' if col >= columns else ''
+        travel.append(f'{pct:.6f}%{{transform:translate({x:g}px,{y:g}px){timing}}}')
     travel.append('}')
-
-    # Cells can share a fade pattern, but each has its own first arrival time.
-    patterns, styles = {}, {}
-    for cell in levels:
-        times = visits.get(cell)
-        if not times:
-            continue
-        pattern = tuple(t - times[0] for t in times)
-        if pattern not in patterns:
-            name = patterns[pattern] = f'eat{len(patterns)}'
-            fades = []
-            for offset in pattern:
-                pct = offset * 100 / SNAKE_STEPS
-                fades.append(f'{pct:.5f}%{{opacity:1}}{pct + .18:.5f}%,{pct + 5.8:.5f}%{{opacity:.12}}{pct + 9:.5f}%{{opacity:1}}')
-            travel.append(f'@keyframes {name}{{' + ''.join(fades) + '100%{opacity:1}}')
-        delay = (times[0] - SNAKE_STEPS - SNAKE_PHASE) * STEP
-        styles[cell] = f' style="animation:{patterns[pattern]} {SNAKE_DURATION}s linear {delay:.5f}s infinite"'
-    return travel, styles
+    return ''.join(travel), elapsed, hits
 
 
-day_levels = {divmod(i, 7): LEVEL_INDEX[day['contributionLevel']]
-              for i, day in enumerate(cal_days) if day['contributionLevel'] != 'NONE'}
-snake_css, day_styles = snake_motion(day_levels, stats_end)
+snake_css, duration, gold_hits = snake_motion(cal_days)
 
 
 def snake_svg(theme):
@@ -542,79 +479,78 @@ def snake_svg(theme):
         if marker not in signature:
             raise RuntimeError(f'Ember Pulse signature marker {marker} missing in snake-{theme}.svg')
 
-    points = [(35 + 30 * i, 76 - 37 * v / peak) for i, v in enumerate(weeks)]
-    path_points = ' '.join(f'L{x} {y:.3f}' for x, y in points)
-    path_points = 'M' + path_points[1:]
-    peak_x, peak_y = points[peak_idx]
-
-    title = (f'Weekly contributions and a calendar, {month_day(cal_start)} '
-             f'to {month_day_year(cal_end)}. Each column starts on Monday.')
+    signature = re.sub(r'<g id="as-signature"[^>]*>',
+                       '<g id="as-signature" aria-hidden="true" transform="translate(0 -181) scale(.91)">',
+                       signature, count=1)
+    title = (f'{num(total_contributions)} contributions from {month_day_year(cal_start)} '
+             f'to {month_day_year(cal_end)}. Each column starts on Sunday.')
     lines = [
-        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="820" height="464" viewBox="0 0 820 464" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title">',
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="746" height="228" viewBox="0 0 746 228" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="12" role="img" aria-labelledby="title">',
         f'<title id="title">{esc(title)}</title>',
         '<defs>',
-        f'<linearGradient id="tide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{t["tide"]}" stop-opacity=".38"/><stop offset="1" stop-color="{t["tide"]}" stop-opacity="0"/></linearGradient>',
+        '<clipPath id="grid"><rect x="43" y="33" width="692" height="92"/></clipPath>',
+        '<linearGradient id="gold" x2=".25" y2="1"><stop stop-color="#ffe58b"/><stop offset="1" stop-color="#ffa622"/></linearGradient>',
+        f'<rect id="trail-cell" width="{CELL}" height="{CELL}" rx="2" fill="url(#gold)"/>',
         '<radialGradient id="glow"><stop stop-color="#ff9d18" stop-opacity=".93"/><stop offset="1" stop-color="#ff6114" stop-opacity="0"/></radialGradient>',
         '</defs>',
         '<style>',
-        f'.segment{{animation:travel {SNAKE_DURATION}s linear infinite}}',
-        *snake_css,
+        '@media(max-width:600px){text{font-size:16px}.weekday{font-size:14px}.extra{display:none}}',
+        '@media(max-width:430px){text{font-size:24px}.weekday,.alternate{display:none}.end{transform:translateX(-16px)}.legend{transform:translate(-421px -90px) scale(1.65)}.legend text{font-size:14px}}',
+        f'.segment{{animation:travel {duration:.4f}s linear infinite}}',
+        snake_css,
+        f'.trail{{opacity:0;animation:gild {duration:.4f}s ease-in-out infinite}}',
+        f'@keyframes gild{{0%,{100 * GOLD_HOLD / duration:.6f}%{{opacity:1}}'
+        f'{100 * (GOLD_HOLD + GOLD_FADE) / duration:.6f}%,100%{{opacity:0}}}}',
         '.flare{animation:beat 1.8s ease-in-out infinite alternate}',
         '@keyframes beat{from{opacity:.65;transform:scale(.82)}to{opacity:1;transform:scale(1.14)}}',
         '@media(prefers-reduced-motion:reduce){*{animation:none!important}}',
         '@media(prefers-reduced-motion:reduce){.segment{display:none}}',
         ember_css,
         '</style>',
-        f'<text x="22" y="29" text-anchor="start" font-size="21" fill="{t["title"]}" font-weight="650" letter-spacing="-0.45" >Weekly contributions</text>',
-        f'<text x="799" y="29" text-anchor="end" font-size="20" fill="{t["peak"]}" font-weight="600" letter-spacing="0" >Peak {num(peak)}</text>',
-        f'<path d="{path_points}V79H35Z" fill="url(#tide)"/>'
-        f'<path d="{path_points}" fill="none" stroke="{t["tide"]}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
-        f'<circle cx="{peak_x}" cy="{peak_y:.1f}" r="10" fill="{t["tide"]}" opacity=".18"/>'
-        f'<circle cx="{peak_x}" cy="{peak_y:.1f}" r="4.2" fill="{t["tide"]}"/>',
+        f'<rect x=".5" y=".5" width="745" height="160" rx="6" stroke="{t["border"]}" fill="none"/>',
+        f'<g fill="{t["title"]}">',
     ]
-    prev_month = None
-    for i in range(26):
-        monday = cal_start + timedelta(days=7 * i)
-        if i == 0 or monday.month != prev_month:
-            lines.append(
-                f'<text x="{35 + 30 * i}" y="107" text-anchor="middle" font-size="21" '
-                f'fill="{t["label"]}" font-weight="500" letter-spacing="0" >{abbr(monday)}</text>')
-        prev_month = monday.month
-    for col in range(26):
-        for row in range(7):
-            lines.append(
-                f'<rect x="{23 + 30 * col}" y="{122 + 30 * row}" width="24" height="24" '
-                f'rx="5" fill="{t["palette"][0]}"/>')
-    for (col, row), level in day_levels.items():
-        style = day_styles.get((col, row), '')
+    months = [(i, day) for i, (day, _, _) in enumerate(cal_days[::7]) if i == 0 or day.day <= 7]
+    for n, (col, day) in enumerate(months):
+        if col == 0 and months[1][0] == 1:
+            continue
+        kind = 'alternate' if n % 2 else 'month'
+        if col == 0 and months[1][0] == 2:
+            kind = 'extra'
+        if col >= 51:
+            kind += ' end'
+        lines.append(f'<text class="{kind}" x="{min(GRID_X + col * PITCH, 708)}" y="29">{abbr(day)}</text>')
+    for row, name in [(1, 'Mon'), (3, 'Wed'), (5, 'Fri')]:
+        lines.append(f'<text class="weekday" x="13" y="{GRID_Y + row * PITCH + 9}">{name}</text>')
+    lines.append('</g>')
+    for i, (day, count, level) in enumerate(cal_days):
+        col, row = divmod(i, 7)
         lines.append(
-            f'<rect class="day" x="{23 + 30 * col}" y="{122 + 30 * row}" width="24" height="24" '
-            f'rx="5" fill="{t["palette"][level]}"{style}/>')
+            f'<rect data-date="{day}" data-count="{count}" x="{GRID_X + col * PITCH}" '
+            f'y="{GRID_Y + row * PITCH}" width="{CELL}" height="{CELL}" rx="2" fill="{t["palette"][level]}"/>')
+    lines.append('<g clip-path="url(#grid)">')
+    # Separate visits can span the loop boundary. Fading the overlay reveals the exact daily level.
+    for col, row, arrival in gold_hits:
+        lines.append(f'<use class="trail" xlink:href="#trail-cell" x="{GRID_X + col * PITCH}" '
+                     f'y="{GRID_Y + row * PITCH}" style="animation-delay:{arrival:.4f}s"/>')
     for i, fill in enumerate(SEGMENT_FILLS):
-        delay = -SNAKE_DURATION - SNAKE_PHASE * STEP + (len(SEGMENT_FILLS) - i) * STEP / 2
-        radius = 4.86 + 0.74 * i
+        delay = APPROACH_STEP * (len(SEGMENT_FILLS) - i) / 2
+        radius = 2 + .29 * i
         lines.append(
             f'<g class="segment" style="animation-delay:{delay:.5f}s">'
             f'<circle r="{radius:.2f}" fill="{fill}"/></g>')
     lines.append(
-        f'<g class="segment" style="animation-delay:{-SNAKE_DURATION - SNAKE_PHASE * STEP:.5f}s">'
-        '<circle class="flare" r="34" fill="url(#glow)"/>'
-        '<circle r="13.00" fill="#fff8cd"/>'
+        '<g class="segment"><g transform="scale(.46)">'
+        '<circle class="flare" r="30" fill="url(#glow)"/>'
+        '<circle r="13" fill="#fff8cd"/>'
         '<path d="M-12 0Q-1-1 0-12Q1-1 12 0Q1 1 0 12Q-1 1-12 0" fill="#f57a18"/>'
-        '<circle r="2.6" fill="white"/></g>')
-    lines.append(
-        f'<text x="23" y="364" text-anchor="start" font-size="20" fill="{t["label"]}" '
-        f'font-weight="400" letter-spacing="0" >Less</text>')
+        '<circle r="2.6" fill="white"/></g></g></g>')
+    lines.append(f'<g fill="{t["label"]}"><text x="40" y="144">{abbr(cal_start)} {cal_start.day}, {cal_start.year} to '
+                 f'{abbr(cal_end)} {cal_end.day}, {cal_end.year}</text>')
+    lines.append('<g class="legend"><text x="603" y="144" text-anchor="end">Less</text>')
     for i, fill in enumerate(t['palette']):
-        lines.append(
-            f'<rect x="{76 + 24 * i}" y="348" width="18" height="18" rx="4" fill="{fill}"/>')
-    lines.append(
-        f'<text x="203" y="364" text-anchor="start" font-size="20" fill="{t["label"]}" '
-        f'font-weight="400" letter-spacing="0" >More</text>')
-    lines.append(
-        f'<text x="798" y="364" text-anchor="end" font-size="20" fill="{t["label"]}" '
-        f'font-weight="400" letter-spacing="0" >26 weeks</text>')
-    lines.append('')
+        lines.append(f'<rect x="{607 + 14 * i}" y="134" width="10" height="10" rx="3" fill="{fill}"/>')
+    lines.append('<text x="677" y="144">More</text></g></g>')
     lines.append(signature)
     lines.append('</svg>')
     return '\n'.join(lines)
@@ -630,29 +566,17 @@ def sub_once(pattern, replacement, text, label):
 
 def updated_readme():
     text = (ROOT / 'README.md').read_text(encoding='utf-8')
-    activity_alt = (f'alt="Total stars earned {num(stars)}, Authored commits (1y) {num(commits)}, '
-                    f'Total PRs {num(prs)}, Total issues {num(issues)}, '
-                    f'Repos contributed to (1y) {num(contributed)}. '
-                    f'{active_days} active days in the year."')
+    activity_alt = f'alt="{esc(activity_title())}"'
     text = sub_once(r'alt="Total stars earned [^"]*"', activity_alt, text, 'activity alt')
     languages_alt = f'alt="Top Languages by code size. {languages_title_text()}."'
     text = sub_once(r'alt="Top Languages by code size\.[^"]*"', languages_alt, text, 'languages alt')
     heading = (f'<strong>{num(total_contributions)} contributions</strong> · '
-               f'Longest streak of <strong>{best_streak} days</strong>')
-    text = sub_once(r'<strong>[\d,]+ contributions</strong> · Longest streak of <strong>\d+ days</strong>',
+               f'Longest&nbsp;streak&nbsp;of&nbsp;<strong>{best_streak}&nbsp;days</strong>')
+    text = sub_once(r'<strong>[\d,]+ contributions</strong> · Longest&nbsp;streak&nbsp;of&nbsp;<strong>\d+&nbsp;days</strong>',
                     heading, text, 'contributions heading')
-    sub_line = (f'<sub>{abbr(stats_start)} {stats_start.day}, {stats_start.year} '
-                f'to {abbr(stats_end)} {stats_end.day}, {stats_end.year}</sub>')
-    text = sub_once(r'<sub>[A-Za-z]+ \d+, \d+ to [A-Za-z]+ \d+, \d+</sub>',
-                    sub_line, text, 'date range')
-    if peak_start.month == peak_end.month:
-        peak_range = f'{abbr(peak_start)} {peak_start.day} to {peak_end.day}'
-    else:
-        peak_range = f'{abbr(peak_start)} {peak_start.day} to {abbr(peak_end)} {peak_end.day}'
-    snake_alt = (f'alt="Weekly contributions peaked at {num(peak)} on {peak_range}. '
-                 f'A glowing snake follows 26 weeks of activity from '
-                 f'{month_day(cal_start)} to {month_day_year(cal_end)}."')
-    text = sub_once(r'alt="Weekly contributions peaked at [^"]*"', snake_alt, text, 'snake alt')
+    snake_alt = (f'alt="GitHub contribution calendar with a golden snake, '
+                 f'{month_day_year(cal_start)} to {month_day_year(cal_end)}."')
+    text = sub_once(r'alt="GitHub contribution calendar [^"]*"', snake_alt, text, 'snake alt')
     return text
 
 
@@ -683,5 +607,5 @@ for rel, content in outputs.items():
 
 print(f'Window {stats_start}..{stats_end}: stars={stars} commits={commits} prs={prs} '
       f'issues={issues} contributed={contributed} total={total_contributions} '
-      f'active={active_days} streak={best_streak} peak={peak}')
+      f'active={active_days} streak={best_streak} calendar={cal_start}..{cal_end}')
 print('Changed files:', ', '.join(changed) if changed else 'none')
