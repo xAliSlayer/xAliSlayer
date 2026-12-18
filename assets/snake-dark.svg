@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="746" height="228" viewBox="0 0 746 228" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="12" role="img" aria-labelledby="title">
-<title id="title">3,906 contributions from December 14, 2025 to December 17, 2026. Each column starts on Sunday.</title>
+<title id="title">3,925 contributions from December 14, 2025 to December 18, 2026. Each column starts on Sunday.</title>
 <defs>
 <clipPath id="grid"><rect x="43" y="33" width="692" height="92"/></clipPath>
 <linearGradient id="gold" x2=".25" y2="1"><stop stop-color="#ffe58b"/><stop offset="1" stop-color="#ffa622"/></linearGradient>
@@ -9,10 +9,10 @@
 <style>
 @media(max-width:600px){text{font-size:16px}.weekday{font-size:14px}.extra{display:none}}
 @media(max-width:430px){text{font-size:24px}.weekday,.alternate{display:none}.end{transform:translateX(-16px)}.legend{transform:translate(-421px -90px) scale(1.65)}.legend text{font-size:14px}}
-.segment{animation:travel 42.5250s linear infinite}
-@keyframes travel{0.000000%{transform:translate(24px,79px)}0.493827%{transform:translate(50px,79px)}0.740741%{transform:translate(63px,79px)}0.987654%{transform:translate(76px,79px)}1.234568%{transform:translate(89px,79px)}1.481481%{transform:translate(102px,79px)}1.728395%{transform:translate(115px,79px)}1.975309%{transform:translate(128px,79px)}2.222222%{transform:translate(141px,79px)}2.469136%{transform:translate(154px,79px)}2.716049%{transform:translate(167px,79px)}2.962963%{transform:translate(180px,79px)}3.209877%{transform:translate(193px,79px)}3.456790%{transform:translate(206px,79px)}3.703704%{transform:translate(219px,79px)}3.950617%{transform:translate(232px,79px)}4.197531%{transform:translate(245px,79px)}4.444444%{transform:translate(258px,79px)}4.691358%{transform:translate(271px,79px)}4.938272%{transform:translate(284px,79px)}5.185185%{transform:translate(297px,79px)}5.432099%{transform:translate(310px,79px)}5.679012%{transform:translate(323px,79px)}5.925926%{transform:translate(336px,79px)}6.172840%{transform:translate(349px,79px)}6.419753%{transform:translate(362px,79px)}6.666667%{transform:translate(375px,79px)}6.913580%{transform:translate(388px,79px)}7.160494%{transform:translate(401px,79px)}7.530864%{transform:translate(401px,92px)}7.901235%{transform:translate(401px,105px)}8.271605%{transform:translate(414px,105px)}8.641975%{transform:translate(427px,105px)}9.012346%{transform:translate(440px,105px)}9.382716%{transform:translate(440px,92px)}9.753086%{transform:translate(427px,92px)}10.123457%{transform:translate(427px,79px)}10.493827%{transform:translate(440px,79px)}10.864198%{transform:translate(453px,79px)}11.234568%{transform:translate(466px,79px)}11.604938%{transform:translate(466px,66px)}11.975309%{transform:translate(453px,66px)}12.345679%{transform:translate(453px,53px)}12.716049%{transform:translate(466px,53px)}13.086420%{transform:translate(479px,53px)}13.456790%{transform:translate(479px,40px)}13.827160%{transform:translate(492px,40px)}14.197531%{transform:translate(505px,40px)}14.567901%{transform:translate(505px,53px)}14.938272%{transform:translate(492px,53px)}15.308642%{transform:translate(492px,66px)}15.679012%{transform:translate(505px,66px)}16.049383%{transform:translate(518px,66px)}16.419753%{transform:translate(518px,53px)}16.790123%{transform:translate(531px,53px)}17.160494%{transform:translate(544px,53px)}17.530864%{transform:translate(544px,66px)}17.901235%{transform:translate(531px,66px)}18.271605%{transform:translate(531px,79px)}18.641975%{transform:translate(544px,79px)}19.012346%{transform:translate(557px,79px)}19.382716%{transform:translate(557px,66px)}19.753086%{transform:translate(557px,53px)}20.123457%{transform:translate(570px,53px)}20.493827%{transform:translate(583px,53px)}20.864198%{transform:translate(583px,66px)}21.234568%{transform:translate(570px,66px)}21.604938%{transform:translate(570px,79px)}21.975309%{transform:translate(583px,79px)}22.345679%{transform:translate(596px,79px)}22.716049%{transform:translate(609px,79px)}23.086420%{transform:translate(609px,92px)}23.456790%{transform:translate(609px,105px)}23.827160%{transform:translate(622px,105px)}24.197531%{transform:translate(635px,105px)}24.567901%{transform:translate(635px,92px)}24.938272%{transform:translate(622px,92px)}25.308642%{transform:translate(622px,79px)}25.679012%{transform:translate(635px,79px)}26.049383%{transform:translate(648px,79px)}26.419753%{transform:translate(648px,66px)}26.790123%{transform:translate(648px,53px)}27.160494%{transform:translate(661px,53px)}27.530864%{transform:translate(661px,66px)}27.901235%{transform:translate(661px,79px)}28.271605%{transform:translate(674px,79px)}28.641975%{transform:translate(687px,79px)}29.012346%{transform:translate(687px,92px)}29.382716%{transform:translate(674px,92px)}29.753086%{transform:translate(674px,105px)}30.123457%{transform:translate(687px,105px)}30.493827%{transform:translate(700px,105px)}30.864198%{transform:translate(713px,105px)}31.234568%{transform:translate(713px,92px)}31.604938%{transform:translate(713px,79px)}31.975309%{transform:translate(726px,79px)}33.827160%{transform:translate(791px,79px);animation-timing-function:step-end}33.827170%{transform:translate(24px,79px)}34.320988%{transform:translate(50px,79px)}34.567901%{transform:translate(63px,79px)}34.814815%{transform:translate(76px,79px)}35.061728%{transform:translate(89px,79px)}35.308642%{transform:translate(102px,79px)}35.555556%{transform:translate(115px,79px)}35.802469%{transform:translate(128px,79px)}36.049383%{transform:translate(141px,79px)}36.296296%{transform:translate(154px,79px)}36.543210%{transform:translate(167px,79px)}36.790123%{transform:translate(180px,79px)}37.037037%{transform:translate(193px,79px)}37.283951%{transform:translate(206px,79px)}37.530864%{transform:translate(219px,79px)}37.777778%{transform:translate(232px,79px)}38.024691%{transform:translate(245px,79px)}38.271605%{transform:translate(258px,79px)}38.518519%{transform:translate(271px,79px)}38.765432%{transform:translate(284px,79px)}39.012346%{transform:translate(297px,79px)}39.259259%{transform:translate(310px,79px)}39.506173%{transform:translate(323px,79px)}39.753086%{transform:translate(336px,79px)}40.000000%{transform:translate(349px,79px)}40.246914%{transform:translate(362px,79px)}40.493827%{transform:translate(375px,79px)}40.740741%{transform:translate(388px,79px)}40.987654%{transform:translate(401px,79px)}41.358025%{transform:translate(401px,92px)}41.728395%{transform:translate(401px,105px)}42.098765%{transform:translate(401px,118px)}42.469136%{transform:translate(414px,118px)}42.839506%{transform:translate(414px,105px)}43.209877%{transform:translate(414px,92px)}43.580247%{transform:translate(427px,92px)}43.950617%{transform:translate(440px,92px)}44.320988%{transform:translate(440px,105px)}44.691358%{transform:translate(427px,105px)}45.061728%{transform:translate(427px,118px)}45.432099%{transform:translate(440px,118px)}45.802469%{transform:translate(453px,118px)}46.172840%{transform:translate(466px,118px)}46.543210%{transform:translate(466px,105px)}46.913580%{transform:translate(453px,105px)}47.283951%{transform:translate(453px,92px)}47.654321%{transform:translate(466px,92px)}48.024691%{transform:translate(479px,92px)}48.395062%{transform:translate(479px,105px)}48.765432%{transform:translate(492px,105px)}49.135802%{transform:translate(492px,92px)}49.506173%{transform:translate(505px,92px)}49.876543%{transform:translate(505px,79px)}50.246914%{transform:translate(518px,79px)}50.617284%{transform:translate(531px,79px)}50.987654%{transform:translate(531px,92px)}51.358025%{transform:translate(518px,92px)}51.728395%{transform:translate(518px,105px)}52.098765%{transform:translate(531px,105px)}52.469136%{transform:translate(544px,105px)}52.839506%{transform:translate(557px,105px)}53.209877%{transform:translate(557px,92px)}53.580247%{transform:translate(544px,92px)}53.950617%{transform:translate(544px,79px)}54.320988%{transform:translate(557px,79px)}54.691358%{transform:translate(570px,79px)}55.061728%{transform:translate(583px,79px)}55.432099%{transform:translate(583px,66px)}55.802469%{transform:translate(570px,66px)}56.172840%{transform:translate(570px,53px)}56.543210%{transform:translate(583px,53px)}56.913580%{transform:translate(596px,53px)}57.283951%{transform:translate(609px,53px)}57.654321%{transform:translate(622px,53px)}58.024691%{transform:translate(622px,66px)}58.395062%{transform:translate(609px,66px)}58.765432%{transform:translate(609px,79px)}59.135802%{transform:translate(622px,79px)}59.506173%{transform:translate(635px,79px)}59.876543%{transform:translate(648px,79px)}60.246914%{transform:translate(648px,66px)}60.617284%{transform:translate(635px,66px)}60.987654%{transform:translate(635px,53px)}61.358025%{transform:translate(648px,53px)}61.728395%{transform:translate(661px,53px)}62.098765%{transform:translate(661px,66px)}62.469136%{transform:translate(674px,66px)}62.839506%{transform:translate(674px,53px)}63.209877%{transform:translate(687px,53px)}63.580247%{transform:translate(687px,66px)}63.950617%{transform:translate(700px,66px)}64.320988%{transform:translate(700px,53px)}64.691358%{transform:translate(713px,53px)}65.061728%{transform:translate(713px,66px)}65.432099%{transform:translate(713px,79px)}65.802469%{transform:translate(726px,79px)}67.654321%{transform:translate(791px,79px);animation-timing-function:step-end}67.654331%{transform:translate(24px,79px)}68.148148%{transform:translate(50px,79px)}68.395062%{transform:translate(63px,79px)}68.641975%{transform:translate(76px,79px)}68.888889%{transform:translate(89px,79px)}69.135802%{transform:translate(102px,79px)}69.382716%{transform:translate(115px,79px)}69.629630%{transform:translate(128px,79px)}69.876543%{transform:translate(141px,79px)}70.123457%{transform:translate(154px,79px)}70.370370%{transform:translate(167px,79px)}70.617284%{transform:translate(180px,79px)}70.864198%{transform:translate(193px,79px)}71.111111%{transform:translate(206px,79px)}71.358025%{transform:translate(219px,79px)}71.604938%{transform:translate(232px,79px)}71.851852%{transform:translate(245px,79px)}72.098765%{transform:translate(258px,79px)}72.345679%{transform:translate(271px,79px)}72.592593%{transform:translate(284px,79px)}72.839506%{transform:translate(297px,79px)}73.086420%{transform:translate(310px,79px)}73.333333%{transform:translate(323px,79px)}73.580247%{transform:translate(336px,79px)}73.827160%{transform:translate(349px,79px)}74.074074%{transform:translate(362px,79px)}74.320988%{transform:translate(375px,79px)}74.567901%{transform:translate(388px,79px)}74.814815%{transform:translate(401px,79px)}75.185185%{transform:translate(401px,92px)}75.555556%{transform:translate(401px,105px)}75.925926%{transform:translate(401px,118px)}76.296296%{transform:translate(414px,118px)}76.666667%{transform:translate(427px,118px)}77.037037%{transform:translate(427px,105px)}77.407407%{transform:translate(427px,92px)}77.777778%{transform:translate(440px,92px)}78.148148%{transform:translate(440px,105px)}78.518519%{transform:translate(440px,118px)}78.888889%{transform:translate(453px,118px)}79.259259%{transform:translate(453px,105px)}79.629630%{transform:translate(453px,92px)}80.000000%{transform:translate(466px,92px)}80.370370%{transform:translate(466px,79px)}80.740741%{transform:translate(466px,66px)}81.111111%{transform:translate(479px,66px)}81.481481%{transform:translate(479px,79px)}81.851852%{transform:translate(492px,79px)}82.222222%{transform:translate(492px,66px)}82.592593%{transform:translate(492px,53px)}82.962963%{transform:translate(505px,53px)}83.333333%{transform:translate(518px,53px)}83.703704%{transform:translate(531px,53px)}84.074074%{transform:translate(531px,40px)}84.444444%{transform:translate(544px,40px)}84.814815%{transform:translate(544px,53px)}85.185185%{transform:translate(557px,53px)}85.555556%{transform:translate(570px,53px)}85.925926%{transform:translate(570px,66px)}86.296296%{transform:translate(557px,66px)}86.666667%{transform:translate(557px,79px)}87.037037%{transform:translate(570px,79px)}87.407407%{transform:translate(583px,79px)}87.777778%{transform:translate(583px,66px)}88.148148%{transform:translate(583px,53px)}88.518519%{transform:translate(596px,53px)}88.888889%{transform:translate(596px,66px)}89.259259%{transform:translate(609px,66px)}89.629630%{transform:translate(609px,79px)}90.000000%{transform:translate(609px,92px)}90.370370%{transform:translate(622px,92px)}90.740741%{transform:translate(622px,79px)}91.111111%{transform:translate(622px,66px)}91.481481%{transform:translate(635px,66px)}91.851852%{transform:translate(635px,79px)}92.222222%{transform:translate(635px,92px)}92.592593%{transform:translate(648px,92px)}92.962963%{transform:translate(661px,92px)}93.333333%{transform:translate(661px,105px)}93.703704%{transform:translate(661px,118px)}94.074074%{transform:translate(674px,118px)}94.444444%{transform:translate(687px,118px)}94.814815%{transform:translate(687px,105px)}95.185185%{transform:translate(687px,92px)}95.555556%{transform:translate(700px,92px)}95.925926%{transform:translate(700px,105px)}96.296296%{transform:translate(700px,118px)}96.666667%{transform:translate(713px,118px)}97.037037%{transform:translate(713px,105px)}97.407407%{transform:translate(713px,92px)}97.777778%{transform:translate(713px,79px)}98.148148%{transform:translate(726px,79px)}100.000000%{transform:translate(791px,79px);animation-timing-function:step-end}}
-.trail{opacity:0;animation:gild 42.5250s ease-in-out infinite}
-@keyframes gild{0%,5.878895%{opacity:1}9.406232%,100%{opacity:0}}
+.segment{animation:travel 40.9500s linear infinite}
+@keyframes travel{0.000000%{transform:translate(24px,79px)}0.512821%{transform:translate(50px,79px)}0.769231%{transform:translate(63px,79px)}1.025641%{transform:translate(76px,79px)}1.282051%{transform:translate(89px,79px)}1.538462%{transform:translate(102px,79px)}1.794872%{transform:translate(115px,79px)}2.051282%{transform:translate(128px,79px)}2.307692%{transform:translate(141px,79px)}2.564103%{transform:translate(154px,79px)}2.820513%{transform:translate(167px,79px)}3.076923%{transform:translate(180px,79px)}3.333333%{transform:translate(193px,79px)}3.589744%{transform:translate(206px,79px)}3.846154%{transform:translate(219px,79px)}4.102564%{transform:translate(232px,79px)}4.358974%{transform:translate(245px,79px)}4.615385%{transform:translate(258px,79px)}4.871795%{transform:translate(271px,79px)}5.128205%{transform:translate(284px,79px)}5.384615%{transform:translate(297px,79px)}5.641026%{transform:translate(310px,79px)}5.897436%{transform:translate(323px,79px)}6.153846%{transform:translate(336px,79px)}6.410256%{transform:translate(349px,79px)}6.666667%{transform:translate(362px,79px)}6.923077%{transform:translate(375px,79px)}7.179487%{transform:translate(388px,79px)}7.435897%{transform:translate(401px,79px)}7.820513%{transform:translate(401px,92px)}8.205128%{transform:translate(401px,105px)}8.589744%{transform:translate(401px,118px)}8.974359%{transform:translate(414px,118px)}9.358974%{transform:translate(414px,105px)}9.743590%{transform:translate(414px,92px)}10.128205%{transform:translate(427px,92px)}10.512821%{transform:translate(440px,92px)}10.897436%{transform:translate(440px,105px)}11.282051%{transform:translate(427px,105px)}11.666667%{transform:translate(427px,118px)}12.051282%{transform:translate(440px,118px)}12.435897%{transform:translate(453px,118px)}12.820513%{transform:translate(453px,105px)}13.205128%{transform:translate(453px,92px)}13.589744%{transform:translate(466px,92px)}13.974359%{transform:translate(479px,92px)}14.358974%{transform:translate(479px,105px)}14.743590%{transform:translate(466px,105px)}15.128205%{transform:translate(466px,118px)}15.512821%{transform:translate(479px,118px)}15.897436%{transform:translate(492px,118px)}16.282051%{transform:translate(492px,105px)}16.666667%{transform:translate(505px,105px)}17.051282%{transform:translate(518px,105px)}17.435897%{transform:translate(518px,92px)}17.820513%{transform:translate(505px,92px)}18.205128%{transform:translate(505px,79px)}18.589744%{transform:translate(518px,79px)}18.974359%{transform:translate(531px,79px)}19.358974%{transform:translate(531px,92px)}19.743590%{transform:translate(531px,105px)}20.128205%{transform:translate(544px,105px)}20.512821%{transform:translate(544px,92px)}20.897436%{transform:translate(544px,79px)}21.282051%{transform:translate(557px,79px)}21.666667%{transform:translate(557px,66px)}22.051282%{transform:translate(570px,66px)}22.435897%{transform:translate(583px,66px)}22.820513%{transform:translate(583px,79px)}23.205128%{transform:translate(570px,79px)}23.589744%{transform:translate(570px,92px)}23.974359%{transform:translate(583px,92px)}24.358974%{transform:translate(596px,92px)}24.743590%{transform:translate(609px,92px)}25.128205%{transform:translate(622px,92px)}25.512821%{transform:translate(622px,79px)}25.897436%{transform:translate(622px,66px)}26.282051%{transform:translate(635px,66px)}26.666667%{transform:translate(648px,66px)}27.051282%{transform:translate(648px,79px)}27.435897%{transform:translate(661px,79px)}27.820513%{transform:translate(674px,79px)}28.205128%{transform:translate(687px,79px)}28.589744%{transform:translate(687px,92px)}28.974359%{transform:translate(687px,105px)}29.358974%{transform:translate(700px,105px)}29.743590%{transform:translate(700px,118px)}30.128205%{transform:translate(713px,118px)}30.512821%{transform:translate(713px,105px)}30.897436%{transform:translate(713px,92px)}31.282051%{transform:translate(713px,79px)}31.666667%{transform:translate(726px,79px)}33.589744%{transform:translate(791px,79px);animation-timing-function:step-end}33.589754%{transform:translate(24px,79px)}34.102564%{transform:translate(50px,79px)}34.358974%{transform:translate(63px,79px)}34.615385%{transform:translate(76px,79px)}34.871795%{transform:translate(89px,79px)}35.128205%{transform:translate(102px,79px)}35.384615%{transform:translate(115px,79px)}35.641026%{transform:translate(128px,79px)}35.897436%{transform:translate(141px,79px)}36.153846%{transform:translate(154px,79px)}36.410256%{transform:translate(167px,79px)}36.666667%{transform:translate(180px,79px)}36.923077%{transform:translate(193px,79px)}37.179487%{transform:translate(206px,79px)}37.435897%{transform:translate(219px,79px)}37.692308%{transform:translate(232px,79px)}37.948718%{transform:translate(245px,79px)}38.205128%{transform:translate(258px,79px)}38.461538%{transform:translate(271px,79px)}38.717949%{transform:translate(284px,79px)}38.974359%{transform:translate(297px,79px)}39.230769%{transform:translate(310px,79px)}39.487179%{transform:translate(323px,79px)}39.743590%{transform:translate(336px,79px)}40.000000%{transform:translate(349px,79px)}40.256410%{transform:translate(362px,79px)}40.512821%{transform:translate(375px,79px)}40.769231%{transform:translate(388px,79px)}41.025641%{transform:translate(401px,79px)}41.410256%{transform:translate(401px,92px)}41.794872%{transform:translate(401px,105px)}42.179487%{transform:translate(401px,118px)}42.564103%{transform:translate(414px,118px)}42.948718%{transform:translate(427px,118px)}43.333333%{transform:translate(427px,105px)}43.717949%{transform:translate(440px,105px)}44.102564%{transform:translate(453px,105px)}44.487179%{transform:translate(453px,92px)}44.871795%{transform:translate(440px,92px)}45.256410%{transform:translate(440px,79px)}45.641026%{transform:translate(453px,79px)}46.025641%{transform:translate(466px,79px)}46.410256%{transform:translate(466px,92px)}46.794872%{transform:translate(466px,105px)}47.179487%{transform:translate(479px,105px)}47.564103%{transform:translate(479px,92px)}47.948718%{transform:translate(479px,79px)}48.333333%{transform:translate(492px,79px)}48.717949%{transform:translate(505px,79px)}49.102564%{transform:translate(518px,79px)}49.487179%{transform:translate(531px,79px)}49.871795%{transform:translate(531px,92px)}50.256410%{transform:translate(544px,92px)}50.641026%{transform:translate(557px,92px)}51.025641%{transform:translate(557px,105px)}51.410256%{transform:translate(544px,105px)}51.794872%{transform:translate(544px,118px)}52.179487%{transform:translate(557px,118px)}52.564103%{transform:translate(570px,118px)}52.948718%{transform:translate(570px,105px)}53.333333%{transform:translate(583px,105px)}53.717949%{transform:translate(583px,118px)}54.102564%{transform:translate(596px,118px)}54.487179%{transform:translate(609px,118px)}54.871795%{transform:translate(622px,118px)}55.256410%{transform:translate(622px,105px)}55.641026%{transform:translate(609px,105px)}56.025641%{transform:translate(609px,92px)}56.410256%{transform:translate(622px,92px)}56.794872%{transform:translate(635px,92px)}57.179487%{transform:translate(635px,105px)}57.564103%{transform:translate(648px,105px)}57.948718%{transform:translate(661px,105px)}58.333333%{transform:translate(674px,105px)}58.717949%{transform:translate(674px,92px)}59.102564%{transform:translate(661px,92px)}59.487179%{transform:translate(661px,79px)}59.871795%{transform:translate(674px,79px)}60.256410%{transform:translate(687px,79px)}60.641026%{transform:translate(700px,79px)}61.025641%{transform:translate(700px,66px)}61.410256%{transform:translate(687px,66px)}61.794872%{transform:translate(687px,53px)}62.179487%{transform:translate(700px,53px)}62.564103%{transform:translate(713px,53px)}62.948718%{transform:translate(713px,66px)}63.333333%{transform:translate(713px,79px)}63.717949%{transform:translate(726px,79px)}65.641026%{transform:translate(791px,79px);animation-timing-function:step-end}65.641036%{transform:translate(24px,79px)}66.153846%{transform:translate(50px,79px)}66.410256%{transform:translate(63px,79px)}66.666667%{transform:translate(76px,79px)}66.923077%{transform:translate(89px,79px)}67.179487%{transform:translate(102px,79px)}67.435897%{transform:translate(115px,79px)}67.692308%{transform:translate(128px,79px)}67.948718%{transform:translate(141px,79px)}68.205128%{transform:translate(154px,79px)}68.461538%{transform:translate(167px,79px)}68.717949%{transform:translate(180px,79px)}68.974359%{transform:translate(193px,79px)}69.230769%{transform:translate(206px,79px)}69.487179%{transform:translate(219px,79px)}69.743590%{transform:translate(232px,79px)}70.000000%{transform:translate(245px,79px)}70.256410%{transform:translate(258px,79px)}70.512821%{transform:translate(271px,79px)}70.769231%{transform:translate(284px,79px)}71.025641%{transform:translate(297px,79px)}71.282051%{transform:translate(310px,79px)}71.538462%{transform:translate(323px,79px)}71.794872%{transform:translate(336px,79px)}72.051282%{transform:translate(349px,79px)}72.307692%{transform:translate(362px,79px)}72.564103%{transform:translate(375px,79px)}72.820513%{transform:translate(388px,79px)}73.076923%{transform:translate(401px,79px)}73.461538%{transform:translate(401px,92px)}73.846154%{transform:translate(401px,105px)}74.230769%{transform:translate(401px,118px)}74.615385%{transform:translate(414px,118px)}75.000000%{transform:translate(427px,118px)}75.384615%{transform:translate(427px,105px)}75.769231%{transform:translate(414px,105px)}76.153846%{transform:translate(414px,92px)}76.538462%{transform:translate(427px,92px)}76.923077%{transform:translate(440px,92px)}77.307692%{transform:translate(440px,79px)}77.692308%{transform:translate(453px,79px)}78.076923%{transform:translate(453px,92px)}78.461538%{transform:translate(453px,105px)}78.846154%{transform:translate(466px,105px)}79.230769%{transform:translate(479px,105px)}79.615385%{transform:translate(479px,92px)}80.000000%{transform:translate(466px,92px)}80.384615%{transform:translate(466px,79px)}80.769231%{transform:translate(479px,79px)}81.153846%{transform:translate(492px,79px)}81.538462%{transform:translate(492px,66px)}81.923077%{transform:translate(505px,66px)}82.307692%{transform:translate(518px,66px)}82.692308%{transform:translate(518px,79px)}83.076923%{transform:translate(531px,79px)}83.461538%{transform:translate(544px,79px)}83.846154%{transform:translate(544px,92px)}84.230769%{transform:translate(531px,92px)}84.615385%{transform:translate(531px,105px)}85.000000%{transform:translate(544px,105px)}85.384615%{transform:translate(557px,105px)}85.769231%{transform:translate(557px,92px)}86.153846%{transform:translate(570px,92px)}86.538462%{transform:translate(570px,79px)}86.923077%{transform:translate(570px,66px)}87.307692%{transform:translate(583px,66px)}87.692308%{transform:translate(583px,53px)}88.076923%{transform:translate(596px,53px)}88.461538%{transform:translate(609px,53px)}88.846154%{transform:translate(609px,66px)}89.230769%{transform:translate(596px,66px)}89.615385%{transform:translate(596px,79px)}90.000000%{transform:translate(609px,79px)}90.384615%{transform:translate(622px,79px)}90.769231%{transform:translate(635px,79px)}91.153846%{transform:translate(648px,79px)}91.538462%{transform:translate(648px,92px)}91.923077%{transform:translate(635px,92px)}92.307692%{transform:translate(635px,105px)}92.692308%{transform:translate(648px,105px)}93.076923%{transform:translate(661px,105px)}93.461538%{transform:translate(661px,92px)}93.846154%{transform:translate(661px,79px)}94.230769%{transform:translate(674px,79px)}94.615385%{transform:translate(687px,79px)}95.000000%{transform:translate(687px,92px)}95.384615%{transform:translate(674px,92px)}95.769231%{transform:translate(674px,105px)}96.153846%{transform:translate(687px,105px)}96.538462%{transform:translate(700px,105px)}96.923077%{transform:translate(713px,105px)}97.307692%{transform:translate(713px,92px)}97.692308%{transform:translate(713px,79px)}98.076923%{transform:translate(726px,79px)}100.000000%{transform:translate(791px,79px);animation-timing-function:step-end}}
+.trail{opacity:0;animation:gild 40.9500s ease-in-out infinite}
+@keyframes gild{0%,6.105006%{opacity:1}9.768010%,100%{opacity:0}}
 .flare{animation:beat 1.8s ease-in-out infinite alternate}
 @keyframes beat{from{opacity:.65;transform:scale(.82)}to{opacity:1;transform:scale(1.14)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -406,180 +406,168 @@
 <rect data-date="2026-12-14" data-count="19" x="721" y="48" width="10" height="10" rx="2" fill="#033a16"/>
 <rect data-date="2026-12-15" data-count="190" x="721" y="61" width="10" height="10" rx="2" fill="#56d364"/>
 <rect data-date="2026-12-16" data-count="70" x="721" y="74" width="10" height="10" rx="2" fill="#196c2e"/>
-<rect data-date="2026-12-17" data-count="21" x="721" y="87" width="10" height="10" rx="2" fill="#033a16"/>
+<rect data-date="2026-12-17" data-count="32" x="721" y="87" width="10" height="10" rx="2" fill="#033a16"/>
+<rect data-date="2026-12-18" data-count="8" x="721" y="100" width="10" height="10" rx="2" fill="#033a16"/>
 <g clip-path="url(#grid)">
 <use class="trail" xlink:href="#trail-cell" x="396" y="100" style="animation-delay:3.3600s"/>
-<use class="trail" xlink:href="#trail-cell" x="422" y="100" style="animation-delay:3.6750s"/>
-<use class="trail" xlink:href="#trail-cell" x="435" y="100" style="animation-delay:3.8325s"/>
-<use class="trail" xlink:href="#trail-cell" x="435" y="87" style="animation-delay:3.9900s"/>
+<use class="trail" xlink:href="#trail-cell" x="396" y="113" style="animation-delay:3.5175s"/>
 <use class="trail" xlink:href="#trail-cell" x="422" y="87" style="animation-delay:4.1475s"/>
-<use class="trail" xlink:href="#trail-cell" x="422" y="74" style="animation-delay:4.3050s"/>
-<use class="trail" xlink:href="#trail-cell" x="435" y="74" style="animation-delay:4.4625s"/>
-<use class="trail" xlink:href="#trail-cell" x="448" y="74" style="animation-delay:4.6200s"/>
-<use class="trail" xlink:href="#trail-cell" x="461" y="74" style="animation-delay:4.7775s"/>
-<use class="trail" xlink:href="#trail-cell" x="461" y="61" style="animation-delay:4.9350s"/>
-<use class="trail" xlink:href="#trail-cell" x="448" y="61" style="animation-delay:5.0925s"/>
-<use class="trail" xlink:href="#trail-cell" x="461" y="48" style="animation-delay:5.4075s"/>
-<use class="trail" xlink:href="#trail-cell" x="474" y="35" style="animation-delay:5.7225s"/>
-<use class="trail" xlink:href="#trail-cell" x="500" y="35" style="animation-delay:6.0375s"/>
-<use class="trail" xlink:href="#trail-cell" x="500" y="48" style="animation-delay:6.1950s"/>
-<use class="trail" xlink:href="#trail-cell" x="487" y="61" style="animation-delay:6.5100s"/>
-<use class="trail" xlink:href="#trail-cell" x="500" y="61" style="animation-delay:6.6675s"/>
-<use class="trail" xlink:href="#trail-cell" x="513" y="61" style="animation-delay:6.8250s"/>
-<use class="trail" xlink:href="#trail-cell" x="513" y="48" style="animation-delay:6.9825s"/>
-<use class="trail" xlink:href="#trail-cell" x="526" y="48" style="animation-delay:7.1400s"/>
-<use class="trail" xlink:href="#trail-cell" x="539" y="48" style="animation-delay:7.2975s"/>
-<use class="trail" xlink:href="#trail-cell" x="539" y="61" style="animation-delay:7.4550s"/>
-<use class="trail" xlink:href="#trail-cell" x="526" y="61" style="animation-delay:7.6125s"/>
+<use class="trail" xlink:href="#trail-cell" x="435" y="87" style="animation-delay:4.3050s"/>
+<use class="trail" xlink:href="#trail-cell" x="435" y="100" style="animation-delay:4.4625s"/>
+<use class="trail" xlink:href="#trail-cell" x="422" y="100" style="animation-delay:4.6200s"/>
+<use class="trail" xlink:href="#trail-cell" x="422" y="113" style="animation-delay:4.7775s"/>
+<use class="trail" xlink:href="#trail-cell" x="448" y="113" style="animation-delay:5.0925s"/>
+<use class="trail" xlink:href="#trail-cell" x="448" y="87" style="animation-delay:5.4075s"/>
+<use class="trail" xlink:href="#trail-cell" x="461" y="87" style="animation-delay:5.5650s"/>
+<use class="trail" xlink:href="#trail-cell" x="474" y="87" style="animation-delay:5.7225s"/>
+<use class="trail" xlink:href="#trail-cell" x="474" y="100" style="animation-delay:5.8800s"/>
+<use class="trail" xlink:href="#trail-cell" x="487" y="113" style="animation-delay:6.5100s"/>
+<use class="trail" xlink:href="#trail-cell" x="487" y="100" style="animation-delay:6.6675s"/>
+<use class="trail" xlink:href="#trail-cell" x="500" y="100" style="animation-delay:6.8250s"/>
+<use class="trail" xlink:href="#trail-cell" x="513" y="100" style="animation-delay:6.9825s"/>
+<use class="trail" xlink:href="#trail-cell" x="513" y="87" style="animation-delay:7.1400s"/>
+<use class="trail" xlink:href="#trail-cell" x="500" y="87" style="animation-delay:7.2975s"/>
+<use class="trail" xlink:href="#trail-cell" x="500" y="74" style="animation-delay:7.4550s"/>
+<use class="trail" xlink:href="#trail-cell" x="513" y="74" style="animation-delay:7.6125s"/>
 <use class="trail" xlink:href="#trail-cell" x="526" y="74" style="animation-delay:7.7700s"/>
-<use class="trail" xlink:href="#trail-cell" x="539" y="74" style="animation-delay:7.9275s"/>
-<use class="trail" xlink:href="#trail-cell" x="552" y="74" style="animation-delay:8.0850s"/>
-<use class="trail" xlink:href="#trail-cell" x="552" y="61" style="animation-delay:8.2425s"/>
-<use class="trail" xlink:href="#trail-cell" x="552" y="48" style="animation-delay:8.4000s"/>
-<use class="trail" xlink:href="#trail-cell" x="565" y="48" style="animation-delay:8.5575s"/>
-<use class="trail" xlink:href="#trail-cell" x="578" y="48" style="animation-delay:8.7150s"/>
-<use class="trail" xlink:href="#trail-cell" x="578" y="61" style="animation-delay:8.8725s"/>
+<use class="trail" xlink:href="#trail-cell" x="526" y="87" style="animation-delay:7.9275s"/>
+<use class="trail" xlink:href="#trail-cell" x="526" y="100" style="animation-delay:8.0850s"/>
+<use class="trail" xlink:href="#trail-cell" x="539" y="100" style="animation-delay:8.2425s"/>
+<use class="trail" xlink:href="#trail-cell" x="539" y="87" style="animation-delay:8.4000s"/>
+<use class="trail" xlink:href="#trail-cell" x="539" y="74" style="animation-delay:8.5575s"/>
+<use class="trail" xlink:href="#trail-cell" x="552" y="74" style="animation-delay:8.7150s"/>
+<use class="trail" xlink:href="#trail-cell" x="552" y="61" style="animation-delay:8.8725s"/>
 <use class="trail" xlink:href="#trail-cell" x="565" y="61" style="animation-delay:9.0300s"/>
-<use class="trail" xlink:href="#trail-cell" x="565" y="74" style="animation-delay:9.1875s"/>
+<use class="trail" xlink:href="#trail-cell" x="578" y="61" style="animation-delay:9.1875s"/>
 <use class="trail" xlink:href="#trail-cell" x="578" y="74" style="animation-delay:9.3450s"/>
-<use class="trail" xlink:href="#trail-cell" x="591" y="74" style="animation-delay:9.5025s"/>
-<use class="trail" xlink:href="#trail-cell" x="604" y="74" style="animation-delay:9.6600s"/>
-<use class="trail" xlink:href="#trail-cell" x="604" y="87" style="animation-delay:9.8175s"/>
-<use class="trail" xlink:href="#trail-cell" x="604" y="100" style="animation-delay:9.9750s"/>
-<use class="trail" xlink:href="#trail-cell" x="617" y="100" style="animation-delay:10.1325s"/>
-<use class="trail" xlink:href="#trail-cell" x="630" y="100" style="animation-delay:10.2900s"/>
-<use class="trail" xlink:href="#trail-cell" x="630" y="87" style="animation-delay:10.4475s"/>
-<use class="trail" xlink:href="#trail-cell" x="617" y="87" style="animation-delay:10.6050s"/>
-<use class="trail" xlink:href="#trail-cell" x="617" y="74" style="animation-delay:10.7625s"/>
-<use class="trail" xlink:href="#trail-cell" x="630" y="74" style="animation-delay:10.9200s"/>
+<use class="trail" xlink:href="#trail-cell" x="565" y="74" style="animation-delay:9.5025s"/>
+<use class="trail" xlink:href="#trail-cell" x="565" y="87" style="animation-delay:9.6600s"/>
+<use class="trail" xlink:href="#trail-cell" x="578" y="87" style="animation-delay:9.8175s"/>
+<use class="trail" xlink:href="#trail-cell" x="591" y="87" style="animation-delay:9.9750s"/>
+<use class="trail" xlink:href="#trail-cell" x="604" y="87" style="animation-delay:10.1325s"/>
+<use class="trail" xlink:href="#trail-cell" x="617" y="87" style="animation-delay:10.2900s"/>
+<use class="trail" xlink:href="#trail-cell" x="617" y="74" style="animation-delay:10.4475s"/>
+<use class="trail" xlink:href="#trail-cell" x="617" y="61" style="animation-delay:10.6050s"/>
+<use class="trail" xlink:href="#trail-cell" x="630" y="61" style="animation-delay:10.7625s"/>
+<use class="trail" xlink:href="#trail-cell" x="643" y="61" style="animation-delay:10.9200s"/>
 <use class="trail" xlink:href="#trail-cell" x="643" y="74" style="animation-delay:11.0775s"/>
-<use class="trail" xlink:href="#trail-cell" x="643" y="61" style="animation-delay:11.2350s"/>
-<use class="trail" xlink:href="#trail-cell" x="643" y="48" style="animation-delay:11.3925s"/>
-<use class="trail" xlink:href="#trail-cell" x="656" y="48" style="animation-delay:11.5500s"/>
-<use class="trail" xlink:href="#trail-cell" x="656" y="61" style="animation-delay:11.7075s"/>
-<use class="trail" xlink:href="#trail-cell" x="656" y="74" style="animation-delay:11.8650s"/>
-<use class="trail" xlink:href="#trail-cell" x="669" y="74" style="animation-delay:12.0225s"/>
-<use class="trail" xlink:href="#trail-cell" x="682" y="74" style="animation-delay:12.1800s"/>
-<use class="trail" xlink:href="#trail-cell" x="669" y="87" style="animation-delay:12.4950s"/>
-<use class="trail" xlink:href="#trail-cell" x="682" y="100" style="animation-delay:12.8100s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="100" style="animation-delay:13.1250s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="87" style="animation-delay:13.2825s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="74" style="animation-delay:13.4400s"/>
-<use class="trail" xlink:href="#trail-cell" x="721" y="74" style="animation-delay:13.5975s"/>
-<use class="trail" xlink:href="#trail-cell" x="396" y="100" style="animation-delay:17.7450s"/>
-<use class="trail" xlink:href="#trail-cell" x="396" y="113" style="animation-delay:17.9025s"/>
-<use class="trail" xlink:href="#trail-cell" x="422" y="87" style="animation-delay:18.5325s"/>
-<use class="trail" xlink:href="#trail-cell" x="435" y="87" style="animation-delay:18.6900s"/>
-<use class="trail" xlink:href="#trail-cell" x="435" y="100" style="animation-delay:18.8475s"/>
-<use class="trail" xlink:href="#trail-cell" x="422" y="100" style="animation-delay:19.0050s"/>
-<use class="trail" xlink:href="#trail-cell" x="422" y="113" style="animation-delay:19.1625s"/>
-<use class="trail" xlink:href="#trail-cell" x="448" y="113" style="animation-delay:19.4775s"/>
-<use class="trail" xlink:href="#trail-cell" x="448" y="87" style="animation-delay:20.1075s"/>
-<use class="trail" xlink:href="#trail-cell" x="461" y="87" style="animation-delay:20.2650s"/>
-<use class="trail" xlink:href="#trail-cell" x="474" y="87" style="animation-delay:20.4225s"/>
-<use class="trail" xlink:href="#trail-cell" x="474" y="100" style="animation-delay:20.5800s"/>
-<use class="trail" xlink:href="#trail-cell" x="487" y="100" style="animation-delay:20.7375s"/>
-<use class="trail" xlink:href="#trail-cell" x="487" y="87" style="animation-delay:20.8950s"/>
-<use class="trail" xlink:href="#trail-cell" x="500" y="87" style="animation-delay:21.0525s"/>
-<use class="trail" xlink:href="#trail-cell" x="500" y="74" style="animation-delay:21.2100s"/>
-<use class="trail" xlink:href="#trail-cell" x="513" y="74" style="animation-delay:21.3675s"/>
-<use class="trail" xlink:href="#trail-cell" x="526" y="74" style="animation-delay:21.5250s"/>
-<use class="trail" xlink:href="#trail-cell" x="526" y="87" style="animation-delay:21.6825s"/>
-<use class="trail" xlink:href="#trail-cell" x="513" y="87" style="animation-delay:21.8400s"/>
-<use class="trail" xlink:href="#trail-cell" x="513" y="100" style="animation-delay:21.9975s"/>
-<use class="trail" xlink:href="#trail-cell" x="526" y="100" style="animation-delay:22.1550s"/>
-<use class="trail" xlink:href="#trail-cell" x="539" y="100" style="animation-delay:22.3125s"/>
-<use class="trail" xlink:href="#trail-cell" x="552" y="100" style="animation-delay:22.4700s"/>
-<use class="trail" xlink:href="#trail-cell" x="552" y="87" style="animation-delay:22.6275s"/>
-<use class="trail" xlink:href="#trail-cell" x="539" y="87" style="animation-delay:22.7850s"/>
-<use class="trail" xlink:href="#trail-cell" x="539" y="74" style="animation-delay:22.9425s"/>
-<use class="trail" xlink:href="#trail-cell" x="552" y="74" style="animation-delay:23.1000s"/>
-<use class="trail" xlink:href="#trail-cell" x="565" y="74" style="animation-delay:23.2575s"/>
-<use class="trail" xlink:href="#trail-cell" x="578" y="74" style="animation-delay:23.4150s"/>
-<use class="trail" xlink:href="#trail-cell" x="578" y="61" style="animation-delay:23.5725s"/>
-<use class="trail" xlink:href="#trail-cell" x="565" y="61" style="animation-delay:23.7300s"/>
-<use class="trail" xlink:href="#trail-cell" x="565" y="48" style="animation-delay:23.8875s"/>
-<use class="trail" xlink:href="#trail-cell" x="578" y="48" style="animation-delay:24.0450s"/>
-<use class="trail" xlink:href="#trail-cell" x="591" y="48" style="animation-delay:24.2025s"/>
-<use class="trail" xlink:href="#trail-cell" x="604" y="48" style="animation-delay:24.3600s"/>
-<use class="trail" xlink:href="#trail-cell" x="617" y="48" style="animation-delay:24.5175s"/>
-<use class="trail" xlink:href="#trail-cell" x="617" y="61" style="animation-delay:24.6750s"/>
-<use class="trail" xlink:href="#trail-cell" x="604" y="61" style="animation-delay:24.8325s"/>
-<use class="trail" xlink:href="#trail-cell" x="604" y="74" style="animation-delay:24.9900s"/>
-<use class="trail" xlink:href="#trail-cell" x="617" y="74" style="animation-delay:25.1475s"/>
-<use class="trail" xlink:href="#trail-cell" x="630" y="74" style="animation-delay:25.3050s"/>
-<use class="trail" xlink:href="#trail-cell" x="643" y="74" style="animation-delay:25.4625s"/>
-<use class="trail" xlink:href="#trail-cell" x="643" y="61" style="animation-delay:25.6200s"/>
-<use class="trail" xlink:href="#trail-cell" x="630" y="61" style="animation-delay:25.7775s"/>
-<use class="trail" xlink:href="#trail-cell" x="630" y="48" style="animation-delay:25.9350s"/>
-<use class="trail" xlink:href="#trail-cell" x="643" y="48" style="animation-delay:26.0925s"/>
-<use class="trail" xlink:href="#trail-cell" x="656" y="48" style="animation-delay:26.2500s"/>
-<use class="trail" xlink:href="#trail-cell" x="656" y="61" style="animation-delay:26.4075s"/>
-<use class="trail" xlink:href="#trail-cell" x="669" y="61" style="animation-delay:26.5650s"/>
-<use class="trail" xlink:href="#trail-cell" x="669" y="48" style="animation-delay:26.7225s"/>
-<use class="trail" xlink:href="#trail-cell" x="682" y="48" style="animation-delay:26.8800s"/>
-<use class="trail" xlink:href="#trail-cell" x="682" y="61" style="animation-delay:27.0375s"/>
-<use class="trail" xlink:href="#trail-cell" x="695" y="61" style="animation-delay:27.1950s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="48" style="animation-delay:27.5100s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="61" style="animation-delay:27.6675s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="74" style="animation-delay:27.8250s"/>
-<use class="trail" xlink:href="#trail-cell" x="721" y="74" style="animation-delay:27.9825s"/>
-<use class="trail" xlink:href="#trail-cell" x="396" y="100" style="animation-delay:32.1300s"/>
-<use class="trail" xlink:href="#trail-cell" x="396" y="113" style="animation-delay:32.2875s"/>
-<use class="trail" xlink:href="#trail-cell" x="422" y="113" style="animation-delay:32.6025s"/>
-<use class="trail" xlink:href="#trail-cell" x="422" y="100" style="animation-delay:32.7600s"/>
-<use class="trail" xlink:href="#trail-cell" x="422" y="87" style="animation-delay:32.9175s"/>
-<use class="trail" xlink:href="#trail-cell" x="435" y="87" style="animation-delay:33.0750s"/>
-<use class="trail" xlink:href="#trail-cell" x="435" y="100" style="animation-delay:33.2325s"/>
-<use class="trail" xlink:href="#trail-cell" x="448" y="113" style="animation-delay:33.5475s"/>
-<use class="trail" xlink:href="#trail-cell" x="448" y="87" style="animation-delay:33.8625s"/>
-<use class="trail" xlink:href="#trail-cell" x="461" y="87" style="animation-delay:34.0200s"/>
-<use class="trail" xlink:href="#trail-cell" x="461" y="74" style="animation-delay:34.1775s"/>
-<use class="trail" xlink:href="#trail-cell" x="461" y="61" style="animation-delay:34.3350s"/>
-<use class="trail" xlink:href="#trail-cell" x="474" y="61" style="animation-delay:34.4925s"/>
-<use class="trail" xlink:href="#trail-cell" x="474" y="74" style="animation-delay:34.6500s"/>
-<use class="trail" xlink:href="#trail-cell" x="487" y="74" style="animation-delay:34.8075s"/>
-<use class="trail" xlink:href="#trail-cell" x="487" y="61" style="animation-delay:34.9650s"/>
-<use class="trail" xlink:href="#trail-cell" x="500" y="48" style="animation-delay:35.2800s"/>
-<use class="trail" xlink:href="#trail-cell" x="513" y="48" style="animation-delay:35.4375s"/>
-<use class="trail" xlink:href="#trail-cell" x="526" y="48" style="animation-delay:35.5950s"/>
-<use class="trail" xlink:href="#trail-cell" x="526" y="35" style="animation-delay:35.7525s"/>
-<use class="trail" xlink:href="#trail-cell" x="539" y="35" style="animation-delay:35.9100s"/>
-<use class="trail" xlink:href="#trail-cell" x="539" y="48" style="animation-delay:36.0675s"/>
-<use class="trail" xlink:href="#trail-cell" x="552" y="48" style="animation-delay:36.2250s"/>
-<use class="trail" xlink:href="#trail-cell" x="565" y="48" style="animation-delay:36.3825s"/>
-<use class="trail" xlink:href="#trail-cell" x="565" y="61" style="animation-delay:36.5400s"/>
-<use class="trail" xlink:href="#trail-cell" x="552" y="61" style="animation-delay:36.6975s"/>
-<use class="trail" xlink:href="#trail-cell" x="552" y="74" style="animation-delay:36.8550s"/>
-<use class="trail" xlink:href="#trail-cell" x="565" y="74" style="animation-delay:37.0125s"/>
-<use class="trail" xlink:href="#trail-cell" x="578" y="74" style="animation-delay:37.1700s"/>
-<use class="trail" xlink:href="#trail-cell" x="578" y="61" style="animation-delay:37.3275s"/>
-<use class="trail" xlink:href="#trail-cell" x="578" y="48" style="animation-delay:37.4850s"/>
-<use class="trail" xlink:href="#trail-cell" x="591" y="48" style="animation-delay:37.6425s"/>
-<use class="trail" xlink:href="#trail-cell" x="591" y="61" style="animation-delay:37.8000s"/>
-<use class="trail" xlink:href="#trail-cell" x="604" y="61" style="animation-delay:37.9575s"/>
-<use class="trail" xlink:href="#trail-cell" x="604" y="74" style="animation-delay:38.1150s"/>
-<use class="trail" xlink:href="#trail-cell" x="604" y="87" style="animation-delay:38.2725s"/>
-<use class="trail" xlink:href="#trail-cell" x="617" y="87" style="animation-delay:38.4300s"/>
-<use class="trail" xlink:href="#trail-cell" x="617" y="74" style="animation-delay:38.5875s"/>
-<use class="trail" xlink:href="#trail-cell" x="617" y="61" style="animation-delay:38.7450s"/>
-<use class="trail" xlink:href="#trail-cell" x="630" y="61" style="animation-delay:38.9025s"/>
-<use class="trail" xlink:href="#trail-cell" x="630" y="74" style="animation-delay:39.0600s"/>
-<use class="trail" xlink:href="#trail-cell" x="630" y="87" style="animation-delay:39.2175s"/>
-<use class="trail" xlink:href="#trail-cell" x="643" y="87" style="animation-delay:39.3750s"/>
-<use class="trail" xlink:href="#trail-cell" x="656" y="87" style="animation-delay:39.5325s"/>
-<use class="trail" xlink:href="#trail-cell" x="656" y="100" style="animation-delay:39.6900s"/>
-<use class="trail" xlink:href="#trail-cell" x="656" y="113" style="animation-delay:39.8475s"/>
-<use class="trail" xlink:href="#trail-cell" x="669" y="113" style="animation-delay:40.0050s"/>
-<use class="trail" xlink:href="#trail-cell" x="682" y="113" style="animation-delay:40.1625s"/>
-<use class="trail" xlink:href="#trail-cell" x="682" y="100" style="animation-delay:40.3200s"/>
-<use class="trail" xlink:href="#trail-cell" x="695" y="87" style="animation-delay:40.6350s"/>
-<use class="trail" xlink:href="#trail-cell" x="695" y="113" style="animation-delay:40.9500s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="113" style="animation-delay:41.1075s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="100" style="animation-delay:41.2650s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="87" style="animation-delay:41.4225s"/>
-<use class="trail" xlink:href="#trail-cell" x="708" y="74" style="animation-delay:41.5800s"/>
-<use class="trail" xlink:href="#trail-cell" x="721" y="74" style="animation-delay:41.7375s"/>
+<use class="trail" xlink:href="#trail-cell" x="656" y="74" style="animation-delay:11.2350s"/>
+<use class="trail" xlink:href="#trail-cell" x="669" y="74" style="animation-delay:11.3925s"/>
+<use class="trail" xlink:href="#trail-cell" x="682" y="74" style="animation-delay:11.5500s"/>
+<use class="trail" xlink:href="#trail-cell" x="682" y="100" style="animation-delay:11.8650s"/>
+<use class="trail" xlink:href="#trail-cell" x="695" y="113" style="animation-delay:12.1800s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="113" style="animation-delay:12.3375s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="100" style="animation-delay:12.4950s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="87" style="animation-delay:12.6525s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="74" style="animation-delay:12.8100s"/>
+<use class="trail" xlink:href="#trail-cell" x="721" y="74" style="animation-delay:12.9675s"/>
+<use class="trail" xlink:href="#trail-cell" x="396" y="100" style="animation-delay:17.1150s"/>
+<use class="trail" xlink:href="#trail-cell" x="396" y="113" style="animation-delay:17.2725s"/>
+<use class="trail" xlink:href="#trail-cell" x="422" y="113" style="animation-delay:17.5875s"/>
+<use class="trail" xlink:href="#trail-cell" x="422" y="100" style="animation-delay:17.7450s"/>
+<use class="trail" xlink:href="#trail-cell" x="435" y="100" style="animation-delay:17.9025s"/>
+<use class="trail" xlink:href="#trail-cell" x="448" y="87" style="animation-delay:18.2175s"/>
+<use class="trail" xlink:href="#trail-cell" x="435" y="87" style="animation-delay:18.3750s"/>
+<use class="trail" xlink:href="#trail-cell" x="435" y="74" style="animation-delay:18.5325s"/>
+<use class="trail" xlink:href="#trail-cell" x="448" y="74" style="animation-delay:18.6900s"/>
+<use class="trail" xlink:href="#trail-cell" x="461" y="74" style="animation-delay:18.8475s"/>
+<use class="trail" xlink:href="#trail-cell" x="461" y="87" style="animation-delay:19.0050s"/>
+<use class="trail" xlink:href="#trail-cell" x="474" y="100" style="animation-delay:19.3200s"/>
+<use class="trail" xlink:href="#trail-cell" x="474" y="87" style="animation-delay:19.4775s"/>
+<use class="trail" xlink:href="#trail-cell" x="474" y="74" style="animation-delay:19.6350s"/>
+<use class="trail" xlink:href="#trail-cell" x="487" y="74" style="animation-delay:19.7925s"/>
+<use class="trail" xlink:href="#trail-cell" x="500" y="74" style="animation-delay:19.9500s"/>
+<use class="trail" xlink:href="#trail-cell" x="513" y="74" style="animation-delay:20.1075s"/>
+<use class="trail" xlink:href="#trail-cell" x="526" y="74" style="animation-delay:20.2650s"/>
+<use class="trail" xlink:href="#trail-cell" x="526" y="87" style="animation-delay:20.4225s"/>
+<use class="trail" xlink:href="#trail-cell" x="539" y="87" style="animation-delay:20.5800s"/>
+<use class="trail" xlink:href="#trail-cell" x="552" y="87" style="animation-delay:20.7375s"/>
+<use class="trail" xlink:href="#trail-cell" x="552" y="100" style="animation-delay:20.8950s"/>
+<use class="trail" xlink:href="#trail-cell" x="539" y="100" style="animation-delay:21.0525s"/>
+<use class="trail" xlink:href="#trail-cell" x="539" y="113" style="animation-delay:21.2100s"/>
+<use class="trail" xlink:href="#trail-cell" x="552" y="113" style="animation-delay:21.3675s"/>
+<use class="trail" xlink:href="#trail-cell" x="565" y="113" style="animation-delay:21.5250s"/>
+<use class="trail" xlink:href="#trail-cell" x="565" y="100" style="animation-delay:21.6825s"/>
+<use class="trail" xlink:href="#trail-cell" x="578" y="100" style="animation-delay:21.8400s"/>
+<use class="trail" xlink:href="#trail-cell" x="591" y="113" style="animation-delay:22.1550s"/>
+<use class="trail" xlink:href="#trail-cell" x="604" y="113" style="animation-delay:22.3125s"/>
+<use class="trail" xlink:href="#trail-cell" x="617" y="113" style="animation-delay:22.4700s"/>
+<use class="trail" xlink:href="#trail-cell" x="617" y="100" style="animation-delay:22.6275s"/>
+<use class="trail" xlink:href="#trail-cell" x="604" y="100" style="animation-delay:22.7850s"/>
+<use class="trail" xlink:href="#trail-cell" x="604" y="87" style="animation-delay:22.9425s"/>
+<use class="trail" xlink:href="#trail-cell" x="617" y="87" style="animation-delay:23.1000s"/>
+<use class="trail" xlink:href="#trail-cell" x="630" y="87" style="animation-delay:23.2575s"/>
+<use class="trail" xlink:href="#trail-cell" x="630" y="100" style="animation-delay:23.4150s"/>
+<use class="trail" xlink:href="#trail-cell" x="643" y="100" style="animation-delay:23.5725s"/>
+<use class="trail" xlink:href="#trail-cell" x="656" y="100" style="animation-delay:23.7300s"/>
+<use class="trail" xlink:href="#trail-cell" x="669" y="87" style="animation-delay:24.0450s"/>
+<use class="trail" xlink:href="#trail-cell" x="656" y="87" style="animation-delay:24.2025s"/>
+<use class="trail" xlink:href="#trail-cell" x="656" y="74" style="animation-delay:24.3600s"/>
+<use class="trail" xlink:href="#trail-cell" x="669" y="74" style="animation-delay:24.5175s"/>
+<use class="trail" xlink:href="#trail-cell" x="682" y="74" style="animation-delay:24.6750s"/>
+<use class="trail" xlink:href="#trail-cell" x="695" y="61" style="animation-delay:24.9900s"/>
+<use class="trail" xlink:href="#trail-cell" x="682" y="61" style="animation-delay:25.1475s"/>
+<use class="trail" xlink:href="#trail-cell" x="682" y="48" style="animation-delay:25.3050s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="48" style="animation-delay:25.6200s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="61" style="animation-delay:25.7775s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="74" style="animation-delay:25.9350s"/>
+<use class="trail" xlink:href="#trail-cell" x="721" y="74" style="animation-delay:26.0925s"/>
+<use class="trail" xlink:href="#trail-cell" x="396" y="100" style="animation-delay:30.2400s"/>
+<use class="trail" xlink:href="#trail-cell" x="396" y="113" style="animation-delay:30.3975s"/>
+<use class="trail" xlink:href="#trail-cell" x="422" y="113" style="animation-delay:30.7125s"/>
+<use class="trail" xlink:href="#trail-cell" x="422" y="100" style="animation-delay:30.8700s"/>
+<use class="trail" xlink:href="#trail-cell" x="422" y="87" style="animation-delay:31.3425s"/>
+<use class="trail" xlink:href="#trail-cell" x="435" y="87" style="animation-delay:31.5000s"/>
+<use class="trail" xlink:href="#trail-cell" x="435" y="74" style="animation-delay:31.6575s"/>
+<use class="trail" xlink:href="#trail-cell" x="448" y="74" style="animation-delay:31.8150s"/>
+<use class="trail" xlink:href="#trail-cell" x="448" y="87" style="animation-delay:31.9725s"/>
+<use class="trail" xlink:href="#trail-cell" x="474" y="100" style="animation-delay:32.4450s"/>
+<use class="trail" xlink:href="#trail-cell" x="474" y="87" style="animation-delay:32.6025s"/>
+<use class="trail" xlink:href="#trail-cell" x="461" y="87" style="animation-delay:32.7600s"/>
+<use class="trail" xlink:href="#trail-cell" x="461" y="74" style="animation-delay:32.9175s"/>
+<use class="trail" xlink:href="#trail-cell" x="474" y="74" style="animation-delay:33.0750s"/>
+<use class="trail" xlink:href="#trail-cell" x="487" y="74" style="animation-delay:33.2325s"/>
+<use class="trail" xlink:href="#trail-cell" x="487" y="61" style="animation-delay:33.3900s"/>
+<use class="trail" xlink:href="#trail-cell" x="500" y="61" style="animation-delay:33.5475s"/>
+<use class="trail" xlink:href="#trail-cell" x="513" y="61" style="animation-delay:33.7050s"/>
+<use class="trail" xlink:href="#trail-cell" x="513" y="74" style="animation-delay:33.8625s"/>
+<use class="trail" xlink:href="#trail-cell" x="526" y="74" style="animation-delay:34.0200s"/>
+<use class="trail" xlink:href="#trail-cell" x="539" y="74" style="animation-delay:34.1775s"/>
+<use class="trail" xlink:href="#trail-cell" x="539" y="87" style="animation-delay:34.3350s"/>
+<use class="trail" xlink:href="#trail-cell" x="526" y="87" style="animation-delay:34.4925s"/>
+<use class="trail" xlink:href="#trail-cell" x="526" y="100" style="animation-delay:34.6500s"/>
+<use class="trail" xlink:href="#trail-cell" x="539" y="100" style="animation-delay:34.8075s"/>
+<use class="trail" xlink:href="#trail-cell" x="552" y="100" style="animation-delay:34.9650s"/>
+<use class="trail" xlink:href="#trail-cell" x="552" y="87" style="animation-delay:35.1225s"/>
+<use class="trail" xlink:href="#trail-cell" x="565" y="87" style="animation-delay:35.2800s"/>
+<use class="trail" xlink:href="#trail-cell" x="565" y="74" style="animation-delay:35.4375s"/>
+<use class="trail" xlink:href="#trail-cell" x="565" y="61" style="animation-delay:35.5950s"/>
+<use class="trail" xlink:href="#trail-cell" x="578" y="61" style="animation-delay:35.7525s"/>
+<use class="trail" xlink:href="#trail-cell" x="578" y="48" style="animation-delay:35.9100s"/>
+<use class="trail" xlink:href="#trail-cell" x="591" y="48" style="animation-delay:36.0675s"/>
+<use class="trail" xlink:href="#trail-cell" x="604" y="48" style="animation-delay:36.2250s"/>
+<use class="trail" xlink:href="#trail-cell" x="604" y="61" style="animation-delay:36.3825s"/>
+<use class="trail" xlink:href="#trail-cell" x="591" y="61" style="animation-delay:36.5400s"/>
+<use class="trail" xlink:href="#trail-cell" x="591" y="74" style="animation-delay:36.6975s"/>
+<use class="trail" xlink:href="#trail-cell" x="604" y="74" style="animation-delay:36.8550s"/>
+<use class="trail" xlink:href="#trail-cell" x="617" y="74" style="animation-delay:37.0125s"/>
+<use class="trail" xlink:href="#trail-cell" x="630" y="74" style="animation-delay:37.1700s"/>
+<use class="trail" xlink:href="#trail-cell" x="643" y="74" style="animation-delay:37.3275s"/>
+<use class="trail" xlink:href="#trail-cell" x="643" y="87" style="animation-delay:37.4850s"/>
+<use class="trail" xlink:href="#trail-cell" x="630" y="87" style="animation-delay:37.6425s"/>
+<use class="trail" xlink:href="#trail-cell" x="630" y="100" style="animation-delay:37.8000s"/>
+<use class="trail" xlink:href="#trail-cell" x="643" y="100" style="animation-delay:37.9575s"/>
+<use class="trail" xlink:href="#trail-cell" x="656" y="100" style="animation-delay:38.1150s"/>
+<use class="trail" xlink:href="#trail-cell" x="656" y="87" style="animation-delay:38.2725s"/>
+<use class="trail" xlink:href="#trail-cell" x="656" y="74" style="animation-delay:38.4300s"/>
+<use class="trail" xlink:href="#trail-cell" x="669" y="74" style="animation-delay:38.5875s"/>
+<use class="trail" xlink:href="#trail-cell" x="682" y="74" style="animation-delay:38.7450s"/>
+<use class="trail" xlink:href="#trail-cell" x="669" y="87" style="animation-delay:39.0600s"/>
+<use class="trail" xlink:href="#trail-cell" x="682" y="100" style="animation-delay:39.3750s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="100" style="animation-delay:39.6900s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="87" style="animation-delay:39.8475s"/>
+<use class="trail" xlink:href="#trail-cell" x="708" y="74" style="animation-delay:40.0050s"/>
+<use class="trail" xlink:href="#trail-cell" x="721" y="74" style="animation-delay:40.1625s"/>
 <g class="segment" style="animation-delay:0.57750s"><circle r="2.00" fill="#e86223"/></g>
 <g class="segment" style="animation-delay:0.52500s"><circle r="2.29" fill="#e86223"/></g>
 <g class="segment" style="animation-delay:0.47250s"><circle r="2.58" fill="#ff832d"/></g>
@@ -592,7 +580,7 @@
 <g class="segment" style="animation-delay:0.10500s"><circle r="4.61" fill="#ffed9a"/></g>
 <g class="segment" style="animation-delay:0.05250s"><circle r="4.90" fill="#fff8cd"/></g>
 <g class="segment"><g transform="scale(.46)"><circle class="flare" r="30" fill="url(#glow)"/><circle r="13" fill="#fff8cd"/><path d="M-12 0Q-1-1 0-12Q1-1 12 0Q1 1 0 12Q-1 1-12 0" fill="#f57a18"/><circle r="2.6" fill="white"/></g></g></g>
-<g fill="#9198a1"><text x="40" y="144">Dec 14, 2025 to Dec 17, 2026</text>
+<g fill="#9198a1"><text x="40" y="144">Dec 14, 2025 to Dec 18, 2026</text>
 <g class="legend"><text x="603" y="144" text-anchor="end">Less</text>
 <rect x="607" y="134" width="10" height="10" rx="3" fill="#151b23"/>
 <rect x="621" y="134" width="10" height="10" rx="3" fill="#033a16"/>
