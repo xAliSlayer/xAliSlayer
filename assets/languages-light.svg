@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="410" height="264" viewBox="-4 -6 410 264" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title">
-<title id="title">Top Languages by code size. Python 88.14%, JavaScript 10.04%, CSS 0.71%, HTML 0.64%, TypeScript 0.43%, Rust 0.03%.</title>
+<title id="title">Top Languages by code size. Python 87.65%, JavaScript 10.26%, HTML 0.92%, CSS 0.71%, TypeScript 0.43%, Rust 0.03%.</title>
 <style>
 @media (prefers-reduced-motion: no-preference) {
 @keyframes reveal { from { opacity:0; transform:translateY(6px) } }
@@ -20,37 +20,37 @@
 <clipPath id="bar"><rect x="20" y="81" width="362" height="11" rx="5.5"/></clipPath>
 <rect x="20" y="81" width="362" height="11" rx="5.5" fill="#dfe9f3"/>
 <path d="M201 116V228M21 152.5H187M215 152.5H381M21 198.5H187M215 198.5H381" stroke="#dce6f1"/>
-<rect x="20.000000" y="81" width="319.081457" height="11" fill="#4a9ee6" clip-path="url(#bar)"/>
+<rect x="20.000000" y="81" width="317.301130" height="11" fill="#4a9ee6" clip-path="url(#bar)"/>
 <g class="row" style="animation-delay:230ms">
 <circle cx="26" cy="129" r="5" fill="#4a9ee6"/>
 <text x="40" y="134.5" font-size="15.5" fill="#36516b" font-weight="450" letter-spacing="-.15">Python</text>
-<text class="value" x="186" y="134.5" font-size="15.5" fill="#11263c">88.14%</text>
+<text class="value" x="186" y="134.5" font-size="15.5" fill="#11263c">87.65%</text>
 </g>
-<rect x="339.081457" y="81" width="36.338263" height="11" fill="#f1d65b" clip-path="url(#bar)"/>
+<rect x="337.301130" y="81" width="37.133558" height="11" fill="#f1d65b" clip-path="url(#bar)"/>
 <g class="row" style="animation-delay:400ms">
 <circle cx="26" cy="175" r="5" fill="#f1d65b"/>
 <text x="40" y="180.5" font-size="15.5" fill="#36516b" font-weight="450" letter-spacing="-.15">JavaScript</text>
-<text class="value" x="186" y="180.5" font-size="15.5" fill="#11263c">10.04%</text>
+<text class="value" x="186" y="180.5" font-size="15.5" fill="#11263c">10.26%</text>
 </g>
-<rect x="375.419720" y="81" width="2.577498" height="11" fill="#ac8df3" clip-path="url(#bar)"/>
+<rect x="374.434688" y="81" width="3.343397" height="11" fill="#ed7351" clip-path="url(#bar)"/>
 <g class="row" style="animation-delay:570ms">
-<circle cx="26" cy="221" r="5" fill="#ac8df3"/>
-<text x="40" y="226.5" font-size="15.5" fill="#36516b" font-weight="450" letter-spacing="-.15">CSS</text>
-<text class="value" x="186" y="226.5" font-size="15.5" fill="#11263c">0.71%</text>
+<circle cx="26" cy="221" r="5" fill="#ed7351"/>
+<text x="40" y="226.5" font-size="15.5" fill="#36516b" font-weight="450" letter-spacing="-.15">HTML</text>
+<text class="value" x="186" y="226.5" font-size="15.5" fill="#11263c">0.92%</text>
 </g>
-<rect x="377.997218" y="81" width="2.329082" height="11" fill="#ed7351" clip-path="url(#bar)"/>
+<rect x="377.778085" y="81" width="2.559744" height="11" fill="#ac8df3" clip-path="url(#bar)"/>
 <g class="row" style="animation-delay:230ms">
-<circle cx="220" cy="129" r="5" fill="#ed7351"/>
-<text x="234" y="134.5" font-size="15.5" fill="#36516b" font-weight="450" letter-spacing="-.15">HTML</text>
-<text class="value" x="381" y="134.5" font-size="15.5" fill="#11263c">0.64%</text>
+<circle cx="220" cy="129" r="5" fill="#ac8df3"/>
+<text x="234" y="134.5" font-size="15.5" fill="#36516b" font-weight="450" letter-spacing="-.15">CSS</text>
+<text class="value" x="381" y="134.5" font-size="15.5" fill="#11263c">0.71%</text>
 </g>
-<rect x="380.326301" y="81" width="1.567021" height="11" fill="#3178c6" clip-path="url(#bar)"/>
+<rect x="380.337829" y="81" width="1.556227" height="11" fill="#3178c6" clip-path="url(#bar)"/>
 <g class="row" style="animation-delay:400ms">
 <circle cx="220" cy="175" r="5" fill="#3178c6"/>
 <text x="234" y="180.5" font-size="15.5" fill="#36516b" font-weight="450" letter-spacing="-.15">TypeScript</text>
 <text class="value" x="381" y="180.5" font-size="15.5" fill="#11263c">0.43%</text>
 </g>
-<rect x="381.893321" y="81" width="0.093461" height="11" fill="#dea584" clip-path="url(#bar)"/>
+<rect x="381.894056" y="81" width="0.092817" height="11" fill="#dea584" clip-path="url(#bar)"/>
 <g class="row" style="animation-delay:570ms">
 <circle cx="220" cy="221" r="5" fill="#dea584"/>
 <text x="234" y="226.5" font-size="15.5" fill="#36516b" font-weight="450" letter-spacing="-.15">Rust</text>
